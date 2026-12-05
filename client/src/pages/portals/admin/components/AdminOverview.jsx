@@ -103,7 +103,7 @@ const AdminOverview = () => {
             <span>•</span>
             <span className="font-semibold text-[#0D1B2A]">{tenant?.schoolName || 'EduCore ERP'}</span>
             <span>•</span>
-            <span className="text-[#C4613A] font-semibold">Session 2026-27</span>
+            <span className="text-[#C4613A] font-semibold">Session {tenant?.academicYear || '2026-27'}</span>
           </p>
         </div>
 

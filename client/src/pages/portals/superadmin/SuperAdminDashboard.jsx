@@ -335,7 +335,7 @@ const SuperAdminDashboard = () => {
           {view === 'inquiries'  && <InquiriesView />}
           {view === 'health'     && <HealthView systemHealth={systemHealth} logs={logs} fetchLogs={fetchLogs} onNav={setView} />}
           {view === 'audit'      && <AuditView logs={logs} fetchLogs={fetchLogs} />}
-          {view === 'settings'   && <SettingsView logout={logout} />}
+          {view === 'settings'   && <SettingsView logout={logout} tenants={tenants} refreshData={refreshData} />}
         </div>
       </main>
 

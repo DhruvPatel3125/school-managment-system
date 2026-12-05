@@ -17,6 +17,33 @@ const TenantSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
+  address: {
+    type: String,
+    default: ''
+  },
+  contactEmail: {
+    type: String,
+    default: ''
+  },
+  contactPhone: {
+    type: String,
+    default: ''
+  },
+  website: {
+    type: String,
+    default: ''
+  },
+  academicYear: {
+    type: String,
+    default: '2026-27'
+  },
+  // Per-tenant module override set by the Super Admin.
+  // When undefined/null the tenant simply follows its plan defaults
+  // (see getEffectiveFeatures in config/plans.js).
+  enabledFeatures: {
+    type: [String],
+    default: undefined
+  },
   primaryColor: {
     type: String,
     default: '#1e3a8a' // Default Tailwind Blue-800

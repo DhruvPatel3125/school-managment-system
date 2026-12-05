@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { API_URL } from '../config/api';
 
@@ -9,8 +9,7 @@ export const TenantThemeProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    const resolveTenant = async () => {
+  const resolveTenant = useCallback(async () => {
       try {
         setLoading(true);
         setError(null);
@@ -74,13 +73,14 @@ export const TenantThemeProvider = ({ children }) => {
       } finally {
         setLoading(false);
       }
-    };
-
-    resolveTenant();
   }, []);
 
+  useEffect(() => {
+    resolveTenant();
+  }, [resolveTenant]);
+
   return (
-    <TenantThemeContext.Provider value={{ tenant, loading, error }}>
+    <TenantThemeContext.Provider value={{ tenant, loading, error, refreshTenant: resolveTenant }}>
       {children}
     </TenantThemeContext.Provider>
   );

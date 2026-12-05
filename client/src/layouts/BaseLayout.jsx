@@ -8,7 +8,8 @@ import {
   Users,
   Users2,
   CreditCard,
-  Palette,
+  Settings,
+  CalendarCheck,
   LogOut,
   User,
   Calendar,
@@ -34,6 +35,12 @@ const BaseLayout = () => {
 
   const getActiveTab = () => {
     const path = location.pathname;
+    // Admin portal sections are deep-linked from the root with ?tab=
+    if (path === '/') {
+      const tabParam = new URLSearchParams(location.search).get('tab');
+      if (tabParam === 'settings') return 'admin-settings';
+      if (tabParam === 'attendance') return 'admin-attendance';
+    }
     if (path.startsWith('/students')) return 'students';
     if (path.startsWith('/classes')) return 'classes';
     if (path.startsWith('/staff')) return 'staff';
@@ -86,7 +93,8 @@ const BaseLayout = () => {
       { to: '/subscription',tab: 'subscription',  icon: CreditCard,      label: 'Subscription & Billing' },
       { divider: true },
       { title: 'Tenant Settings' },
-      { to: '#',            tab: 'branding',      icon: Palette,         label: 'Branding Config',   disabled: true },
+      { to: '/?tab=attendance', tab: 'admin-attendance', icon: CalendarCheck, label: 'Attendance Report' },
+      { to: '/?tab=settings',   tab: 'admin-settings',   icon: Settings,      label: 'School Settings' },
     ];
   }
 
@@ -231,7 +239,7 @@ const BaseLayout = () => {
         <header className="hidden md:flex px-6 py-3 items-center justify-between bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
           <div>
             <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">
-              Academic Session 2026-27
+              Academic Session {tenant?.academicYear || '2026-27'}
             </span>
           </div>
 

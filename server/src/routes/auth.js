@@ -121,7 +121,7 @@ router.post('/login', authLimiter, [
         const PLAN_LIMITS = require('../config/plans');
         planInfo = {
           plan: tenant.plan || 'starter',
-          features: PLAN_LIMITS[tenant.plan || 'starter']?.features || []
+          features: PLAN_LIMITS.getEffectiveFeatures(tenant)
         };
       }
     }
@@ -239,7 +239,7 @@ router.get('/me', auth, async (req, res, next) => {
         const PLAN_LIMITS = require('../config/plans');
         planInfo = {
           plan: tenant.plan || 'starter',
-          features: PLAN_LIMITS[tenant.plan || 'starter']?.features || []
+          features: PLAN_LIMITS.getEffectiveFeatures(tenant)
         };
       }
     }

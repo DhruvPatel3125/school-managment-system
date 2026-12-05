@@ -90,6 +90,12 @@ router.get('/current', tenantResolver, (req, res) => {
       logoUrl: req.tenant.logoUrl,
       primaryColor: req.tenant.primaryColor,
       secondaryColor: req.tenant.secondaryColor,
+      address: req.tenant.address || '',
+      contactEmail: req.tenant.contactEmail || '',
+      contactPhone: req.tenant.contactPhone || '',
+      website: req.tenant.website || '',
+      academicYear: req.tenant.academicYear || '2026-27',
+      enabledFeatures: req.tenant.enabledFeatures || null,
       status: req.tenant.status,
       plan: req.tenant.plan,
       maxStudents: req.tenant.maxStudents

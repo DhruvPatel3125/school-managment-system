@@ -55,6 +55,32 @@ router.get(
   }
 );
 
+// GET /api/v1/superadmin/features - Module catalogue + per-plan default features
+// Used by the Settings view to render the per-school module toggles.
+router.get(
+  '/features',
+  auth,
+  checkPermission('manage:tenants'),
+  async (req, res, next) => {
+    try {
+      const PLAN_LIMITS = require('../config/plans');
+      res.status(200).json({
+        success: true,
+        data: {
+          catalog: PLAN_LIMITS.FEATURE_CATALOG,
+          plans: {
+            starter: PLAN_LIMITS.starter.features,
+            professional: PLAN_LIMITS.professional.features,
+            enterprise: PLAN_LIMITS.enterprise.features
+          }
+        }
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
 // POST /api/v1/superadmin/tenants/validate - Pre-validate tenant data before payment
 router.post(
   '/tenants/validate',
@@ -252,7 +278,7 @@ router.put(
   checkPermission('manage:tenants'),
   async (req, res, next) => {
     try {
-      const { schoolName, logoUrl, primaryColor, secondaryColor, status, plan, maxStudents } = req.body;
+      const { schoolName, logoUrl, primaryColor, secondaryColor, status, plan, maxStudents, enabledFeatures } = req.body;
 
       const tenant = await Tenant.findById(req.params.id);
       if (!tenant) {
@@ -270,12 +296,36 @@ router.put(
       if (plan) tenant.plan = plan;
       if (maxStudents !== undefined) tenant.maxStudents = maxStudents;
 
+      // Per-tenant module override: null resets the school to its plan defaults,
+      // an array pins the exact enabled module set (validated against the catalogue).
+      if (enabledFeatures !== undefined) {
+        if (enabledFeatures === null) {
+          tenant.enabledFeatures = undefined;
+        } else if (Array.isArray(enabledFeatures)) {
+          const { FEATURE_CATALOG } = require('../config/plans');
+          const validKeys = FEATURE_CATALOG.map(f => f.key);
+          const invalid = enabledFeatures.filter(key => !validKeys.includes(key));
+          if (invalid.length > 0) {
+            return res.status(400).json({
+              success: false,
+              error: `Unknown module(s): ${invalid.join(', ')}.`
+            });
+          }
+          tenant.enabledFeatures = [...new Set(enabledFeatures)];
+        } else {
+          return res.status(400).json({
+            success: false,
+            error: 'enabledFeatures must be an array of module keys or null.'
+          });
+        }
+      }
+
       await tenant.save();
 
       // Write Log
       await ActivityLog.create({
         action: 'TENANT_UPDATED',
-        details: `Updated configurations for school '${tenant.schoolName}' (Status: ${tenant.status.toUpperCase()}, Plan: ${tenant.plan.toUpperCase()}, Limit: ${tenant.maxStudents} students).`,
+        details: `Updated configurations for school '${tenant.schoolName}' (Status: ${tenant.status.toUpperCase()}, Plan: ${tenant.plan.toUpperCase()}, Limit: ${tenant.maxStudents} students, Modules: ${Array.isArray(tenant.enabledFeatures) ? `custom (${tenant.enabledFeatures.length} enabled)` : 'plan defaults'}).`,
         performedBy: req.user.email
       });
 

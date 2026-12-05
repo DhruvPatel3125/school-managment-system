@@ -17,10 +17,13 @@ const requireFeature = (featureName) => {
       });
     }
 
-    if (!planLimits.features.includes(featureName)) {
+    // A per-tenant module override (Super Admin) wins over plan defaults
+    const effectiveFeatures = PLAN_LIMITS.getEffectiveFeatures(req.tenant);
+
+    if (!effectiveFeatures.includes(featureName)) {
       return res.status(403).json({
         success: false,
-        error: `Feature '${featureName}' is not available in your current plan (${tenantPlan.toUpperCase()}). Please upgrade your subscription to access this.`
+        error: `Feature '${featureName}' is not enabled for your school (plan: ${tenantPlan.toUpperCase()}). Please contact your administrator or upgrade your subscription to access this.`
       });
     }
 
