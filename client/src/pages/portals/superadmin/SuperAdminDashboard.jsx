@@ -159,14 +159,14 @@ const SuperAdminDashboard = () => {
         {/* Logo */}
         <div style={{ padding: '14px 16px 10px', borderBottom: '1px solid var(--sa-border)' }}>
           <img src={logo} alt="EduCore" style={{ height: 30 }} />
-          <div style={{ fontSize: 9, color: 'var(--sa-text4)', textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: 4 }}>
+          <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--sa-text4)', textTransform: 'uppercase', letterSpacing: '0.09em', marginTop: 5 }}>
             Super Admin
           </div>
         </div>
 
         {/* Nav */}
         <nav style={{ padding: '8px 0', flex: 1 }}>
-          <div style={{ fontSize: 9, fontWeight: 700, color: 'var(--sa-text4)', textTransform: 'uppercase', letterSpacing: '0.08em', padding: '8px 20px 4px' }}>
+          <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--sa-text4)', textTransform: 'uppercase', letterSpacing: '0.09em', padding: '10px 20px 5px' }}>
             Platform
           </div>
           {navItems.map(({ id, icon: Icon, label, badge }) => (

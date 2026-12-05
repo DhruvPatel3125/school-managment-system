@@ -5,7 +5,7 @@ import {
   Shield, ArrowRight, CheckCircle,
   ExternalLink, Users, BookOpen, BarChart3,
   Menu, X, Building2, GraduationCap,
-  CreditCard, Lock, TrendingUp,
+  CreditCard, Lock, TrendingUp, Globe,
   Check, Phone, Mail, MapPin, ChevronDown,
   Database, Server, FileText, Zap, ArrowUpRight
 } from 'lucide-react';
@@ -29,47 +29,6 @@ const LinkedinIcon = () => (
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" />
     <circle cx="4" cy="4" r="2" />
   </svg>
-);
-
-/* ── Google Fonts + CSS variables ── */
-const FontImport = () => (
-  <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
-    :root {
-      --navy: #0D1B2A;
-      --navy-800: #152236;
-      --navy-700: #1E3A5F;
-      --terra: #C4613A;
-      --terra-light: #E8957A;
-      --cream: #F8F5F1;
-      --cream-dark: #EDE8E1;
-      --stone: #8B8278;
-      --ink: #2C2C2C;
-    }
-    .font-display { font-family: 'Instrument Serif', Georgia, serif; }
-    .font-body { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-    .ledger-bg {
-      background-image: repeating-linear-gradient(180deg, transparent, transparent 47px, rgba(13,27,42,0.04) 47px, rgba(13,27,42,0.04) 48px);
-    }
-    .ledger-bg-dark {
-      background-image: repeating-linear-gradient(180deg, transparent, transparent 47px, rgba(255,255,255,0.03) 47px, rgba(255,255,255,0.03) 48px);
-    }
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1); }
-    .reveal.in-view { opacity: 1; transform: translateY(0); }
-    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .marquee-track { animation: marquee 28s linear infinite; display: flex; width: max-content; }
-    .marquee-track:hover { animation-play-state: paused; }
-    .nav-link { position: relative; }
-    .nav-link::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:1.5px; background:var(--terra); transition:width 0.25s ease; }
-    .nav-link:hover::after { width:100%; }
-    .rule-divider { height:1px; background:linear-gradient(90deg,transparent,rgba(13,27,42,0.12),transparent); }
-    .plan-featured { outline: 2px solid var(--navy); outline-offset: -2px; }
-    .faq-num { font-family:'Instrument Serif',serif; font-size:0.75rem; color:var(--terra); letter-spacing:0.05em; }
-    button,a { outline:none; }
-    html { scroll-behavior:smooth; }
-    .counter-value { font-variant-numeric: tabular-nums; }
-    .feat-tab-btn { transition: all 0.2s ease; }
-  `}</style>
 );
 
 /* ── useInView hook ── */
@@ -109,7 +68,7 @@ const AnimatedCounter = ({ target, suffix = '', duration = 2000 }) => {
     }, 16);
     return () => clearInterval(timer);
   }, [inView, target, duration]);
-  return <span ref={ref} className="counter-value">{count.toLocaleString()}{suffix}</span>;
+  return <span ref={ref} className="tnum">{count.toLocaleString()}{suffix}</span>;
 };
 
 /* ── School logos marquee ── */
@@ -120,11 +79,11 @@ const SchoolLogos = () => {
     <div className="overflow-hidden py-2">
       <div className="marquee-track">
         {items.map((name, i) => (
-          <div key={i} className="flex items-center gap-2.5 mx-8 flex-shrink-0">
-            <div className="w-7 h-7 rounded-md flex items-center justify-center font-semibold text-xs text-white flex-shrink-0" style={{ background: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}>
+          <div key={i} className="flex items-center gap-2.5 mx-8 shrink-0">
+            <div className="w-7 h-7 rounded-md bg-ink flex items-center justify-center font-semibold text-xs text-white shrink-0">
               {name.charAt(0)}
             </div>
-            <span className="text-sm font-medium whitespace-nowrap" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>{name}</span>
+            <span className="text-sm font-medium whitespace-nowrap text-stone-warm">{name}</span>
           </div>
         ))}
       </div>
@@ -132,102 +91,83 @@ const SchoolLogos = () => {
   );
 };
 
-/* ── Dashboard Mockup ── */
+/* ── Dashboard mockup — mirrors the real product UI ── */
 const DashboardMockup = () => (
-  <div className="relative w-full">
-    <div className="rounded-xl overflow-hidden shadow-2xl" style={{ border: '1px solid rgba(13,27,42,0.15)', background: '#fff' }}>
-      {/* Browser bar */}
-      <div className="flex items-center gap-2 px-4 py-3" style={{ background: 'var(--navy)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full bg-red-400 opacity-70" />
-          <div className="w-2.5 h-2.5 rounded-full bg-yellow-400 opacity-70" />
-          <div className="w-2.5 h-2.5 rounded-full bg-green-400 opacity-70" />
-        </div>
-        <div className="mx-3 flex-1 rounded-md px-3 py-1 text-[10px] font-medium" style={{ background: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.5)', fontFamily: 'DM Sans, sans-serif' }}>
-          greenwood.educore.app
-        </div>
+  <div className="w-full rounded-xl overflow-hidden bg-white border border-ink/15 shadow-modal text-left">
+    {/* Browser bar */}
+    <div className="flex items-center gap-2 px-4 py-2.5 bg-white border-b border-slate-200">
+      <div className="flex gap-1.5">
+        <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
+        <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
+        <div className="w-2.5 h-2.5 rounded-full bg-slate-200" />
       </div>
-      {/* App content */}
-      <div className="flex" style={{ background: 'var(--cream)', minHeight: 270 }}>
-        {/* Sidebar */}
-        <div className="w-36 flex-shrink-0 py-4 px-2.5" style={{ background: 'var(--navy)' }}>
-          <div className="flex items-center gap-2 mb-5 px-1">
-            <div className="w-5 h-5 rounded bg-white/10 flex items-center justify-center">
-              <GraduationCap className="w-3 h-3 text-white" />
-            </div>
-            <span className="text-white text-[10px] font-semibold" style={{ fontFamily: 'DM Sans, sans-serif' }}>EduCore</span>
+      <div className="mx-3 flex-1 rounded-md px-3 py-1 text-[11px] font-medium bg-slate-50 border border-slate-100 text-slate-400">
+        greenwood.educore.app
+      </div>
+    </div>
+    {/* App content */}
+    <div className="flex bg-app min-h-[280px]">
+      {/* Sidebar — white, like the real portal */}
+      <div className="w-36 shrink-0 py-4 px-2.5 bg-white border-r border-slate-200 hidden sm:block">
+        <div className="flex items-center gap-2 mb-5 px-1.5">
+          <div className="w-5 h-5 rounded bg-ink flex items-center justify-center">
+            <GraduationCap className="w-3 h-3 text-white" />
           </div>
+          <span className="text-ink text-[11px] font-semibold tracking-tight">EduCore</span>
+        </div>
+        {[
+          { label: 'Dashboard', icon: BarChart3, active: true },
+          { label: 'Students', icon: Users, active: false },
+          { label: 'Attendance', icon: Check, active: false },
+          { label: 'Fees', icon: CreditCard, active: false },
+          { label: 'Homework', icon: BookOpen, active: false },
+          { label: 'Reports', icon: FileText, active: false },
+        ].map(({ label, icon: Icon, active }) => (
+          <div key={label} className={`flex items-center gap-2 px-2 py-1.5 rounded-md mb-0.5 ${active ? 'bg-slate-900/[0.055]' : ''}`}>
+            <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-brand' : 'text-slate-400'}`} />
+            <span className={`text-[11px] ${active ? 'font-semibold text-slate-900' : 'text-slate-500'}`}>{label}</span>
+          </div>
+        ))}
+      </div>
+      {/* Main content */}
+      <div className="flex-1 p-4">
+        <div className="text-xs font-semibold text-slate-900 mb-3">Good morning, Principal Sharma</div>
+        <div className="grid grid-cols-3 gap-2 mb-3">
           {[
-            { label: 'Dashboard', icon: BarChart3, active: true },
-            { label: 'Students', icon: Users, active: false },
-            { label: 'Attendance', icon: Check, active: false },
-            { label: 'Fees', icon: CreditCard, active: false },
-            { label: 'Homework', icon: BookOpen, active: false },
-            { label: 'Reports', icon: FileText, active: false },
-          ].map(({ label, icon: Icon, active }) => (
-            <div key={label} className="flex items-center gap-2 px-2 py-1.5 rounded-md mb-0.5" style={{ background: active ? 'rgba(196,97,58,0.2)' : 'transparent', borderLeft: active ? '2px solid var(--terra)' : '2px solid transparent' }}>
-              <Icon className="w-3 h-3 flex-shrink-0" style={{ color: active ? 'var(--terra-light)' : 'rgba(255,255,255,0.4)' }} />
-              <span className="text-[9px]" style={{ color: active ? '#fff' : 'rgba(255,255,255,0.45)', fontFamily: 'DM Sans, sans-serif' }}>{label}</span>
+            { label: 'Students', val: '1,247', cls: 'text-slate-900' },
+            { label: 'Present today', val: '94.2%', cls: 'text-emerald-600' },
+            { label: 'Fees due', val: '₹3.2L', cls: 'text-brand' },
+          ].map(({ label, val, cls }) => (
+            <div key={label} className="rounded-lg p-2.5 bg-white border border-slate-200/80">
+              <div className="text-[10px] text-slate-400 mb-0.5">{label}</div>
+              <div className={`text-sm font-bold tnum ${cls}`}>{val}</div>
             </div>
           ))}
         </div>
-        {/* Main content */}
-        <div className="flex-1 p-3.5">
-          <div className="text-[10px] font-semibold mb-2.5" style={{ color: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}>Good morning, Principal Sharma</div>
-          <div className="grid grid-cols-3 gap-2 mb-2.5">
-            {[
-              { label: 'Students', val: '1,247', color: 'var(--navy)' },
-              { label: 'Present', val: '94.2%', color: '#16a34a' },
-              { label: 'Fees Due', val: '₹3.2L', color: 'var(--terra)' },
-            ].map(({ label, val, color }) => (
-              <div key={label} className="rounded-lg p-2" style={{ background: '#fff', border: '1px solid rgba(13,27,42,0.07)' }}>
-                <div className="text-[8px] mb-0.5" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>{label}</div>
-                <div className="text-sm font-bold" style={{ color, fontFamily: 'DM Sans, sans-serif' }}>{val}</div>
-              </div>
-            ))}
+        <div className="rounded-lg overflow-hidden bg-white border border-slate-200/80">
+          <div className="px-3 py-2 flex items-center justify-between border-b border-slate-100">
+            <span className="text-[11px] font-semibold text-slate-900">Recent attendance</span>
+            <span className="text-[10px] font-medium text-brand">View all</span>
           </div>
-          <div className="rounded-lg overflow-hidden" style={{ background: '#fff', border: '1px solid rgba(13,27,42,0.07)' }}>
-            <div className="px-3 py-2 flex items-center justify-between" style={{ borderBottom: '1px solid rgba(13,27,42,0.06)' }}>
-              <span className="text-[10px] font-semibold" style={{ color: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}>Recent Attendance</span>
-              <span className="text-[9px]" style={{ color: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>View all →</span>
-            </div>
-            {[
-              { name: 'Aarav Shah', cls: '10-A', status: 'Present' },
-              { name: 'Priya Mehta', cls: '9-B', status: 'Absent' },
-              { name: 'Rohan Patel', cls: '10-A', status: 'Present' },
-              { name: 'Sana Khan', cls: '8-C', status: 'Late' },
-            ].map(({ name, cls, status }) => (
-              <div key={name} className="flex items-center justify-between px-3 py-1.5" style={{ borderBottom: '1px solid rgba(13,27,42,0.03)' }}>
-                <div className="flex items-center gap-1.5">
-                  <div className="w-5 h-5 rounded-full flex items-center justify-center text-[7px] font-bold text-white" style={{ background: 'var(--navy)' }}>{name.charAt(0)}</div>
-                  <div>
-                    <div className="text-[9px] font-medium" style={{ color: 'var(--ink)', fontFamily: 'DM Sans, sans-serif' }}>{name}</div>
-                    <div className="text-[8px]" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>Class {cls}</div>
-                  </div>
+          {[
+            { name: 'Aarav Shah', cls: '10-A', status: 'Present', badge: 'badge-green' },
+            { name: 'Priya Mehta', cls: '9-B', status: 'Absent', badge: 'badge-red' },
+            { name: 'Rohan Patel', cls: '10-A', status: 'Present', badge: 'badge-green' },
+            { name: 'Sana Khan', cls: '8-C', status: 'Late', badge: 'badge-amber' },
+          ].map(({ name, cls, status, badge }) => (
+            <div key={name} className="flex items-center justify-between px-3 py-2 border-b border-slate-50 last:border-0">
+              <div className="flex items-center gap-2">
+                <div className="w-5 h-5 rounded-full bg-ink flex items-center justify-center text-[8px] font-bold text-white">{name.charAt(0)}</div>
+                <div>
+                  <div className="text-[11px] font-medium text-slate-800 leading-tight">{name}</div>
+                  <div className="text-[9px] text-slate-400">Class {cls}</div>
                 </div>
-                <span className="text-[8px] font-semibold px-1.5 py-0.5 rounded" style={{ background: status==='Present'?'#dcfce7':status==='Absent'?'#fee2e2':'#fef9c3', color: status==='Present'?'#16a34a':status==='Absent'?'#dc2626':'#a16207', fontFamily: 'DM Sans, sans-serif' }}>{status}</span>
               </div>
-            ))}
-          </div>
+              <span className={`badge ${badge} text-[9px] px-1.5 py-px`}>{status}</span>
+            </div>
+          ))}
         </div>
       </div>
-    </div>
-    {/* Floating card — fee metric */}
-    <div className="absolute -right-8 top-1/3 rounded-xl p-3 shadow-xl hidden lg:block" style={{ background: '#fff', border: '1px solid rgba(13,27,42,0.08)', minWidth: 130, transform: 'rotate(2deg)' }}>
-      <div className="text-[9px] font-medium mb-1.5" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>Fee Collection</div>
-      <div className="text-base font-bold" style={{ color: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>₹12.4L</div>
-      <div className="flex items-center gap-1 mt-1">
-        <TrendingUp className="w-3 h-3" style={{ color: '#16a34a' }} />
-        <span className="text-[9px]" style={{ color: '#16a34a', fontFamily: 'DM Sans, sans-serif' }}>+23% this month</span>
-      </div>
-    </div>
-    {/* Floating card — uptime */}
-    <div className="absolute -left-6 bottom-8 rounded-xl p-3 shadow-xl hidden lg:block" style={{ background: 'var(--navy)', minWidth: 110, transform: 'rotate(-2deg)' }}>
-      <div className="flex items-center gap-1.5 mb-1">
-        <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-        <span className="text-[9px] font-medium text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>All systems live</span>
-      </div>
-      <div className="text-xs font-bold text-white" style={{ fontFamily: 'DM Sans, sans-serif' }}>99.9% uptime</div>
     </div>
   </div>
 );
@@ -297,8 +237,8 @@ const MainLandingPage = () => {
       bullets: ['One-click daily attendance', 'Homework & assignment tracker', 'Exam scheduling & results', 'Timetable management'],
       data: [
         { label: 'Present today', val: '94.2%', color: '#4ade80' },
-        { label: 'Homework submitted', val: '78 / 95', color: 'var(--terra-light)' },
-        { label: 'Exams this week', val: '3 scheduled', color: '#60a5fa' },
+        { label: 'Homework submitted', val: '78 / 95', color: '#E8957A' },
+        { label: 'Exams this week', val: '3 scheduled', color: '#fff' },
         { label: 'Syllabus completion', val: '67%', color: '#facc15' },
       ],
     },
@@ -310,7 +250,7 @@ const MainLandingPage = () => {
       bullets: ['Automated invoicing', 'Online payment gateway', 'Overdue SMS/email alerts', 'PDF receipt generation'],
       data: [
         { label: 'Collected this term', val: '₹12.4L', color: '#4ade80' },
-        { label: 'Overdue fees', val: '₹1.2L', color: 'var(--terra-light)' },
+        { label: 'Overdue fees', val: '₹1.2L', color: '#E8957A' },
         { label: 'Invoices generated', val: '1,247', color: '#fff' },
         { label: 'Reminders sent (week)', val: '38', color: '#facc15' },
       ],
@@ -324,8 +264,8 @@ const MainLandingPage = () => {
       data: [
         { label: 'Avg. attendance rate', val: '91.4%', color: '#4ade80' },
         { label: 'Top class', val: '10-A (96%)', color: '#fff' },
-        { label: 'Reports exported (month)', val: '24', color: 'var(--terra-light)' },
-        { label: 'Fee collection rate', val: '88.3%', color: '#60a5fa' },
+        { label: 'Reports exported (month)', val: '24', color: '#E8957A' },
+        { label: 'Fee collection rate', val: '88.3%', color: '#facc15' },
       ],
     },
   ];
@@ -389,79 +329,69 @@ const MainLandingPage = () => {
   const navItems = ['Features', 'How It Works', 'Schools', 'Pricing', 'FAQ'];
 
   return (
-    <div className="min-h-screen overflow-x-hidden antialiased font-body" style={{ background: 'var(--cream)', color: 'var(--ink)' }}>
-      <FontImport />
+    <div className="min-h-screen overflow-x-hidden antialiased bg-paper text-slate-800 scroll-smooth">
 
       {/* ══ NAVBAR ══ */}
-      <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style={{ background: scrolled ? 'rgba(248,245,241,0.95)' : 'transparent', backdropFilter: scrolled ? 'blur(16px)' : 'none', borderBottom: scrolled ? '1px solid rgba(13,27,42,0.08)' : '1px solid transparent' }}>
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-paper/95 backdrop-blur-md border-b border-ink/10' : 'border-b border-transparent'}`}>
         <div className="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
           <img src={logo} alt="EduCore" className="h-9" />
           <nav className="hidden md:flex items-center gap-8">
             {navItems.map(item => (
-              <a key={item} href={`#${item.toLowerCase().replace(/ /g,'-')}`} className="nav-link text-sm font-medium transition-colors" style={{ color: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}>{item}</a>
+              <a key={item} href={`#${item.toLowerCase().replace(/ /g,'-')}`} className="text-sm font-medium text-ink hover:text-brand transition-colors">{item}</a>
             ))}
           </nav>
-          <div className="hidden md:flex items-center gap-3">
-            <button onClick={() => navigate('/super-admin')} className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-lg transition-all" style={{ color: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}
-              onMouseEnter={e => e.currentTarget.style.background = 'rgba(13,27,42,0.06)'}
-              onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
-              <Shield className="w-3.5 h-3.5" /> Admin Login
+          <div className="hidden md:flex items-center gap-2">
+            <button onClick={() => navigate('/super-admin')} className="btn btn-ghost">
+              <Shield className="w-4 h-4" /> Admin login
             </button>
-            <button onClick={() => navigate('/super-admin')} className="flex items-center gap-1.5 px-5 py-2.5 text-sm font-semibold text-white rounded-lg transition-all" style={{ background: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}
-              onMouseEnter={e => e.currentTarget.style.background = '#B5542F'}
-              onMouseLeave={e => e.currentTarget.style.background = 'var(--terra)'}>
-              Get Started Free <ArrowRight className="w-4 h-4" />
+            <button onClick={() => navigate('/super-admin')} className="btn btn-brand">
+              Get started free <ArrowRight className="w-4 h-4" />
             </button>
           </div>
-          <button className="md:hidden p-2 rounded-lg" style={{ color: 'var(--navy)' }} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+          <button className="md:hidden p-2 rounded-lg text-ink" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Toggle menu">
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
         {mobileMenuOpen && (
-          <div className="md:hidden px-6 py-5 space-y-1" style={{ background: 'var(--cream)', borderTop: '1px solid rgba(13,27,42,0.08)' }}>
+          <div className="md:hidden px-6 py-5 space-y-1 bg-paper border-t border-ink/10">
             {navItems.map(item => (
-              <a key={item} href={`#${item.toLowerCase().replace(/ /g,'-')}`} onClick={() => setMobileMenuOpen(false)} className="block py-2.5 text-sm font-medium" style={{ color: 'var(--navy)', borderBottom: '1px solid rgba(13,27,42,0.06)', fontFamily: 'DM Sans, sans-serif' }}>{item}</a>
+              <a key={item} href={`#${item.toLowerCase().replace(/ /g,'-')}`} onClick={() => setMobileMenuOpen(false)} className="block py-2.5 text-sm font-medium text-ink border-b border-ink/5">{item}</a>
             ))}
-            <button onClick={() => navigate('/super-admin')} className="w-full mt-3 py-3 text-white font-semibold text-sm rounded-lg" style={{ background: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>Get Started Free</button>
+            <button onClick={() => navigate('/super-admin')} className="btn btn-brand w-full mt-3">Get started free</button>
           </div>
         )}
       </header>
 
       {/* ══ HERO ══ */}
-      <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 ledger-bg overflow-hidden" style={{ background: 'var(--cream)' }}>
-        <div className="absolute inset-0 pointer-events-none opacity-25" style={{ backgroundImage: 'radial-gradient(circle, rgba(13,27,42,0.12) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
-        <div className="relative max-w-7xl mx-auto px-6 md:px-10">
+      <section className="pt-28 pb-16 md:pt-36 md:pb-24 bg-paper">
+        <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-[58%_42%] gap-12 items-center">
             <div>
               <div className="flex items-center gap-3 mb-7">
-                <div className="h-px w-10 flex-shrink-0" style={{ background: 'var(--terra)' }} />
-                <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>Trusted by 500+ schools across India</span>
+                <div className="h-px w-10 shrink-0 bg-brand" />
+                <span className="eyebrow ">Trusted by 500+ schools across India</span>
               </div>
-              <h1 className="font-display mb-6 leading-[1.1] tracking-tight" style={{ fontSize: 'clamp(2.6rem, 5.5vw, 4.2rem)', color: 'var(--navy)', fontFamily: 'Instrument Serif, Georgia, serif' }}>
+              <h1 className="font-display text-ink mb-6 leading-[1.08] tracking-tight text-[clamp(2.6rem,5.5vw,4.2rem)]">
                 Your school.<br />
                 <em>Fully online.</em><br />
-                <span style={{ color: 'var(--terra)' }}>Completely yours.</span>
+                <span className="text-brand">Completely yours.</span>
               </h1>
-              <p className="text-base md:text-lg leading-relaxed mb-9 max-w-[480px]" style={{ color: '#5C5650', fontFamily: 'DM Sans, sans-serif' }}>
+              <p className="text-base md:text-lg leading-relaxed mb-9 max-w-[480px] text-stone-deep">
                 EduCore gives every school its own fully-branded online portal — attendance, fees, homework, exams, and analytics — ready in under 5 minutes. No IT department needed.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 mb-10">
-                <button onClick={() => navigate('/super-admin')} className="flex items-center justify-center gap-2 px-7 py-3.5 text-base font-semibold text-white rounded-lg transition-all" style={{ background: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}
-                  onMouseEnter={e => { e.currentTarget.style.background='#B5542F'; e.currentTarget.style.transform='translateY(-1px)'; }}
-                  onMouseLeave={e => { e.currentTarget.style.background='var(--terra)'; e.currentTarget.style.transform='translateY(0)'; }}>
-                  Start for Free <ArrowRight className="w-4 h-4" />
+                <button onClick={() => navigate('/super-admin')} className="btn btn-brand btn-lg">
+                  Start for free <ArrowRight className="w-4 h-4" />
                 </button>
-                <a href="#how-it-works" className="flex items-center justify-center gap-2 px-7 py-3.5 text-base font-semibold rounded-lg transition-all" style={{ color: 'var(--navy)', border: '1.5px solid rgba(13,27,42,0.2)', fontFamily: 'DM Sans, sans-serif' }}
-                  onMouseEnter={e => e.currentTarget.style.borderColor='var(--navy)'}
-                  onMouseLeave={e => e.currentTarget.style.borderColor='rgba(13,27,42,0.2)'}>
-                  See How It Works
+                <a href="#how-it-works" className="btn btn-secondary btn-lg">
+                  See how it works
                 </a>
               </div>
               <div className="flex flex-wrap gap-5">
                 {[{ icon: Check, label: 'No credit card required' }, { icon: Zap, label: 'Live in under 5 minutes' }, { icon: Shield, label: 'SOC 2 data isolation' }].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-center gap-2">
-                    <Icon className="w-3.5 h-3.5 flex-shrink-0" style={{ color: 'var(--terra)' }} />
-                    <span className="text-sm" style={{ color: '#5C5650', fontFamily: 'DM Sans, sans-serif' }}>{label}</span>
+                    <Icon className="w-4 h-4 shrink-0 text-brand" />
+                    <span className="text-sm text-stone-deep">{label}</span>
                   </div>
                 ))}
               </div>
@@ -474,30 +404,30 @@ const MainLandingPage = () => {
       </section>
 
       {/* ── School logos marquee ── */}
-      <div className="py-5 border-y" style={{ borderColor: 'rgba(13,27,42,0.08)', background: '#fff' }}>
-        <p className="text-xs font-medium uppercase tracking-widest text-center mb-3" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>Trusted by schools across Gujarat & India</p>
+      <div className="py-5 border-y border-ink/[0.08] bg-white">
+        <p className="eyebrow  text-center" style={{ color: 'var(--color-stone-warm)' }}>Trusted by schools across Gujarat & India</p>
         <SchoolLogos />
       </div>
 
       {/* ══ STATS / ROI ══ */}
-      <section ref={statsRef} className="py-20 ledger-bg-dark" style={{ background: 'var(--navy)' }}>
+      <section ref={statsRef} className="py-20 bg-ink">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-widest mb-12 text-center" style={{ color: 'var(--terra-light)', fontFamily: 'DM Sans, sans-serif' }}>Real numbers. Real schools.</p>
+            <p className="eyebrow text-center mb-12" style={{ color: 'var(--color-brand-light)' }}>Real numbers. Real schools.</p>
           </Reveal>
-          <div className="grid grid-cols-2 md:grid-cols-4" style={{ borderTop: '1px solid rgba(255,255,255,0.08)', borderLeft: '1px solid rgba(255,255,255,0.08)' }}>
+          <div className="grid grid-cols-2 md:grid-cols-4 border-t border-l border-white/10">
             {[
-              { val: 500, suf: '+', label: 'Schools Onboarded', sub: 'Across 6 states' },
-              { val: 120, suf: 'K+', label: 'Active Students', sub: 'Managed on the platform' },
-              { val: 10, suf: ' hrs/week', label: 'Saved per School', sub: 'On admin paperwork' },
+              { val: 500, suf: '+', label: 'Schools onboarded', sub: 'Across 6 states' },
+              { val: 120, suf: 'K+', label: 'Active students', sub: 'Managed on the platform' },
+              { val: 10, suf: ' hrs/week', label: 'Saved per school', sub: 'On admin paperwork' },
               { val: 99, suf: '.9%', label: 'Uptime SLA', sub: 'Guaranteed availability' },
             ].map(({ val, suf, label, sub }) => (
-              <div key={label} className="text-center py-10 px-6" style={{ borderRight: '1px solid rgba(255,255,255,0.08)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-                <div className="text-3xl md:text-4xl font-bold mb-2" style={{ color: '#fff', fontFamily: 'Instrument Serif, serif' }}>
+              <div key={label} className="text-center py-10 px-6 border-r border-b border-white/10">
+                <div className="font-display text-3xl md:text-4xl text-white mb-2">
                   {statsInView ? <AnimatedCounter target={val} suffix={suf} /> : `0${suf}`}
                 </div>
-                <div className="text-sm font-semibold mb-1" style={{ color: '#E8E0D5', fontFamily: 'DM Sans, sans-serif' }}>{label}</div>
-                <div className="text-xs" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: 'DM Sans, sans-serif' }}>{sub}</div>
+                <div className="text-sm font-semibold text-[#E8E0D5] mb-1">{label}</div>
+                <div className="text-xs text-white/35">{sub}</div>
               </div>
             ))}
           </div>
@@ -505,20 +435,20 @@ const MainLandingPage = () => {
       </section>
 
       {/* ══ FEATURES (Tabbed) ══ */}
-      <section id="features" className="py-24 ledger-bg" style={{ background: 'var(--cream)' }}>
+      <section id="features" className="py-24 bg-paper">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <Reveal>
             <div className="mb-14">
-              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>Everything you need</p>
-              <h2 className="font-display leading-tight max-w-xl" style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', color: 'var(--navy)', fontFamily: 'Instrument Serif, serif' }}>
+              <p className="eyebrow">Everything you need</p>
+              <h2 className="font-display text-ink leading-tight max-w-xl text-[clamp(2rem,3.5vw,3rem)]">
                 One platform covers every workflow in your school.
               </h2>
             </div>
           </Reveal>
           {/* Tab navigation */}
-          <div className="flex flex-wrap gap-2 mb-10 pb-4" style={{ borderBottom: '1.5px solid rgba(13,27,42,0.1)' }}>
+          <div className="flex flex-wrap gap-2 mb-10 pb-4 border-b border-ink/10">
             {featureGroups.map((fg, i) => (
-              <button key={fg.tab} onClick={() => setActiveFeature(i)} className="feat-tab-btn px-4 py-2 rounded-md text-sm font-medium transition-all" style={{ background: activeFeature===i ? 'var(--navy)' : 'transparent', color: activeFeature===i ? '#fff' : 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>
+              <button key={fg.tab} onClick={() => setActiveFeature(i)} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeFeature === i ? 'bg-ink text-white' : 'text-stone-warm hover:text-ink hover:bg-ink/5'}`}>
                 {fg.tab}
               </button>
             ))}
@@ -526,36 +456,34 @@ const MainLandingPage = () => {
           {/* Feature content */}
           <div className="grid grid-cols-1 lg:grid-cols-[55%_43%] gap-12 items-start">
             <div>
-              <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-5" style={{ background: 'var(--navy)' }}>
-                {React.createElement(featureGroups[activeFeature].icon, { className: 'w-5 h-5', style: { color: 'var(--terra-light)' } })}
+              <div className="w-10 h-10 rounded-lg bg-ink flex items-center justify-center mb-5">
+                {React.createElement(featureGroups[activeFeature].icon, { className: 'w-5 h-5 text-brand-light' })}
               </div>
-              <h3 className="font-display mb-4" style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)', color: 'var(--navy)', fontFamily: 'Instrument Serif, serif', lineHeight: 1.2 }}>
+              <h3 className="font-display text-ink mb-4 leading-snug text-[clamp(1.5rem,2.5vw,2rem)]">
                 {featureGroups[activeFeature].headline}
               </h3>
-              <p className="text-base leading-relaxed mb-8" style={{ color: '#5C5650', fontFamily: 'DM Sans, sans-serif' }}>{featureGroups[activeFeature].body}</p>
+              <p className="text-base leading-relaxed mb-8 text-stone-deep">{featureGroups[activeFeature].body}</p>
               <ul className="space-y-3">
                 {featureGroups[activeFeature].bullets.map(b => (
                   <li key={b} className="flex items-center gap-3">
-                    <div className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(196,97,58,0.12)' }}>
-                      <Check className="w-3 h-3" style={{ color: 'var(--terra)' }} />
+                    <div className="w-5 h-5 rounded bg-brand/10 flex items-center justify-center shrink-0">
+                      <Check className="w-3 h-3 text-brand" />
                     </div>
-                    <span className="text-sm font-medium" style={{ color: 'var(--ink)', fontFamily: 'DM Sans, sans-serif' }}>{b}</span>
+                    <span className="text-sm font-medium text-slate-800">{b}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl overflow-hidden" style={{ background: 'var(--navy)', padding: '2px' }}>
-              <div className="rounded-2xl p-6" style={{ background: '#0F2236' }}>
-                <div className="text-xs font-semibold uppercase tracking-widest mb-5" style={{ color: 'var(--terra-light)', fontFamily: 'DM Sans, sans-serif' }}>{featureGroups[activeFeature].tab}</div>
-                <div className="space-y-3">
-                  {featureGroups[activeFeature].data.map((row, i) => (
-                    <div key={i} className="flex items-center justify-between p-3 rounded-lg" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                      <span className="text-xs" style={{ color: 'rgba(255,255,255,0.55)', fontFamily: 'DM Sans, sans-serif' }}>{row.label}</span>
-                      {row.tag && <span className="text-xs font-semibold px-2 py-0.5 rounded" style={{ background: 'rgba(196,97,58,0.2)', color: 'var(--terra-light)', fontFamily: 'DM Sans, sans-serif' }}>{row.tag}</span>}
-                      {row.val && <span className="text-xs font-bold" style={{ color: row.color || '#fff', fontFamily: 'DM Sans, sans-serif' }}>{row.val}</span>}
-                    </div>
-                  ))}
-                </div>
+            <div className="rounded-xl bg-ink p-6">
+              <div className="eyebrow mb-5" style={{ color: 'var(--color-brand-light)' }}>{featureGroups[activeFeature].tab}</div>
+              <div className="space-y-3">
+                {featureGroups[activeFeature].data.map((row, i) => (
+                  <div key={i} className="flex items-center justify-between gap-3 p-3 rounded-lg bg-white/[0.04] border border-white/[0.06]">
+                    <span className="text-xs text-white/55">{row.label}</span>
+                    {row.tag && <span className="badge bg-brand/20 text-brand-light ">{row.tag}</span>}
+                    {row.val && <span className="text-xs font-bold tnum shrink-0" style={{ color: row.color || '#fff' }}>{row.val}</span>}
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -563,37 +491,37 @@ const MainLandingPage = () => {
       </section>
 
       {/* ══ COMPARISON ══ */}
-      <section className="py-20" style={{ background: '#fff' }}>
+      <section className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-6 md:px-10">
           <Reveal>
             <div className="text-center mb-14">
-              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>The EduCore difference</p>
-              <h2 className="font-display" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', color: 'var(--navy)', fontFamily: 'Instrument Serif, serif' }}>Still using registers and spreadsheets?</h2>
+              <p className="eyebrow">The EduCore difference</p>
+              <h2 className="font-display text-ink text-[clamp(1.8rem,3vw,2.6rem)]">Still using registers and spreadsheets?</h2>
             </div>
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Reveal delay={0}>
-              <div className="rounded-2xl p-7" style={{ background: 'var(--cream)', border: '1.5px solid rgba(13,27,42,0.08)' }}>
-                <div className="text-xs font-bold uppercase tracking-widest mb-5 pb-3" style={{ color: '#9C8F87', fontFamily: 'DM Sans, sans-serif', borderBottom: '1px solid rgba(13,27,42,0.08)' }}>The Old Way</div>
+              <div className="rounded-xl p-7 bg-paper border border-ink/10 h-full">
+                <div className="eyebrow mb-5 pb-3 border-b border-ink/[0.08]" style={{ color: '#9C8F87' }}>The old way</div>
                 {['Attendance registers filled by hand daily','Fee collection tracked across 3 spreadsheets','Homework tracked on paper & WhatsApp groups','Reports compiled manually — takes days','No parent visibility until parent-teacher day','Data lives in a local hard drive or register'].map((item, i) => (
                   <div key={i} className="flex items-start gap-3 mb-3.5">
-                    <div className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ background: '#fee2e2' }}>
+                    <div className="w-4 h-4 rounded-full bg-red-100 flex items-center justify-center shrink-0 mt-0.5">
                       <X className="w-2.5 h-2.5 text-red-500" />
                     </div>
-                    <span className="text-sm leading-relaxed" style={{ color: '#7A6F6A', fontFamily: 'DM Sans, sans-serif' }}>{item}</span>
+                    <span className="text-sm leading-relaxed text-[#7A6F6A]">{item}</span>
                   </div>
                 ))}
               </div>
             </Reveal>
             <Reveal delay={120}>
-              <div className="rounded-2xl p-7" style={{ background: 'var(--navy)' }}>
-                <div className="text-xs font-bold uppercase tracking-widest mb-5 pb-3" style={{ color: 'var(--terra-light)', fontFamily: 'DM Sans, sans-serif', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>With EduCore</div>
+              <div className="rounded-xl p-7 bg-ink h-full">
+                <div className="eyebrow mb-5 pb-3 border-b border-white/[0.08]" style={{ color: 'var(--color-brand-light)' }}>With EduCore</div>
                 {['One-click attendance from any device, anywhere','Automated invoices, payments tracked in real time','Homework dashboard — students see assignments instantly','Reports export to PDF/Excel in seconds','Parents get live updates on attendance & fees','Encrypted cloud — zero data loss, 99.9% uptime'].map((item, i) => (
                   <div key={i} className="flex items-start gap-3 mb-3.5">
-                    <div className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ background: 'rgba(196,97,58,0.25)' }}>
-                      <Check className="w-2.5 h-2.5" style={{ color: 'var(--terra-light)' }} />
+                    <div className="w-4 h-4 rounded-full bg-brand/25 flex items-center justify-center shrink-0 mt-0.5">
+                      <Check className="w-2.5 h-2.5 text-brand-light" />
                     </div>
-                    <span className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.8)', fontFamily: 'DM Sans, sans-serif' }}>{item}</span>
+                    <span className="text-sm leading-relaxed text-white/80">{item}</span>
                   </div>
                 ))}
               </div>
@@ -602,37 +530,33 @@ const MainLandingPage = () => {
         </div>
       </section>
 
-      <div className="rule-divider mx-auto max-w-7xl" />
-
       {/* ══ HOW IT WORKS ══ */}
-      <section id="how-it-works" className="py-24 ledger-bg-dark" style={{ background: 'var(--navy-800)' }}>
+      <section id="how-it-works" className="py-24 bg-ink-2">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-[40%_58%] gap-16 items-center">
             <Reveal>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest mb-5" style={{ color: 'var(--terra-light)', fontFamily: 'DM Sans, sans-serif' }}>Simple setup</p>
-                <h2 className="font-display leading-tight mb-6" style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', color: '#fff', fontFamily: 'Instrument Serif, serif' }}>
+                <p className="eyebrow" style={{ color: 'var(--color-brand-light)' }}>Simple setup</p>
+                <h2 className="font-display text-white leading-tight mb-6 text-[clamp(2rem,3.5vw,3rem)]">
                   From sign-up to live portal in under 5 minutes.
                 </h2>
-                <p className="text-base leading-relaxed mb-8" style={{ color: 'rgba(255,255,255,0.55)', fontFamily: 'DM Sans, sans-serif' }}>
+                <p className="text-base leading-relaxed mb-8 text-white/55">
                   No IT department. No technical setup. Our guided wizard handles everything — your branded school portal is live the moment you finish.
                 </p>
-                <button onClick={() => navigate('/super-admin')} className="flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white rounded-lg transition-all" style={{ background: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}
-                  onMouseEnter={e => e.currentTarget.style.background='#B5542F'}
-                  onMouseLeave={e => e.currentTarget.style.background='var(--terra)'}>
-                  Create Your School Portal <ArrowRight className="w-4 h-4" />
+                <button onClick={() => navigate('/super-admin')} className="btn btn-brand btn-lg">
+                  Create your school portal <ArrowRight className="w-4 h-4" />
                 </button>
-                <p className="text-xs mt-3" style={{ color: 'rgba(255,255,255,0.3)', fontFamily: 'DM Sans, sans-serif' }}>No credit card · No commitment · Cancel anytime</p>
+                <p className="text-xs mt-3 text-white/30">No credit card · No commitment · Cancel anytime</p>
               </div>
             </Reveal>
             <div>
               {steps.map(({ num, title, desc }, i) => (
                 <Reveal key={num} delay={i * 80}>
-                  <div className="flex gap-6 py-7" style={{ borderBottom: i < steps.length-1 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
-                    <span className="font-display text-4xl font-normal leading-none flex-shrink-0" style={{ color: 'var(--terra)', fontFamily: 'Instrument Serif, serif', opacity: 0.7 }}>{num}</span>
+                  <div className={`flex gap-6 py-7 ${i < steps.length - 1 ? 'border-b border-white/[0.06]' : ''}`}>
+                    <span className="font-display text-4xl leading-none shrink-0 text-brand/70">{num}</span>
                     <div>
-                      <h3 className="font-semibold mb-2" style={{ color: '#fff', fontFamily: 'DM Sans, sans-serif' }}>{title}</h3>
-                      <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.5)', fontFamily: 'DM Sans, sans-serif' }}>{desc}</p>
+                      <h3 className="font-semibold text-white mb-2">{title}</h3>
+                      <p className="text-sm leading-relaxed text-white/50">{desc}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -643,16 +567,16 @@ const MainLandingPage = () => {
       </section>
 
       {/* ══ SECURITY CALLOUT ══ */}
-      <section className="py-20 ledger-bg" style={{ background: 'var(--cream-dark)' }}>
+      <section className="py-20 bg-paper-2">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-[45%_52%] gap-12 items-center">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>Security & Privacy</p>
-                <h2 className="font-display leading-tight mb-5" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', color: 'var(--navy)', fontFamily: 'Instrument Serif, serif' }}>
+                <p className="eyebrow">Security & privacy</p>
+                <h2 className="font-display text-ink leading-tight mb-5 text-[clamp(1.8rem,3vw,2.6rem)]">
                   Your students' data stays completely private.
                 </h2>
-                <p className="text-base leading-relaxed" style={{ color: '#5C5650', fontFamily: 'DM Sans, sans-serif' }}>
+                <p className="text-base leading-relaxed text-stone-deep">
                   EduCore uses a strict multi-tenant isolation model. Every school's data lives in its own encrypted namespace — no school can ever access another's records. This isn't just a feature; it's architecture.
                 </p>
               </div>
@@ -663,12 +587,12 @@ const MainLandingPage = () => {
                   { icon: Lock, title: 'Role-Based Access Control', desc: 'Granular permissions for Super Admins, School Admins, Teachers, Students, and Parents.' },
                   { icon: Shield, title: '99.9% Uptime SLA', desc: 'Enterprise-grade infrastructure with guaranteed uptime and 24/7 monitoring.' },
                 ].map(({ icon: Icon, title, desc }) => (
-                  <div key={title} className="p-5 rounded-xl" style={{ background: '#fff', border: '1px solid rgba(13,27,42,0.08)' }}>
-                    <div className="w-8 h-8 rounded-md flex items-center justify-center mb-3" style={{ background: 'rgba(13,27,42,0.06)' }}>
-                      <Icon className="w-4 h-4" style={{ color: 'var(--navy)' }} />
+                  <div key={title} className="card card-pad">
+                    <div className="w-8 h-8 rounded-md bg-ink/[0.06] flex items-center justify-center mb-3">
+                      <Icon className="w-4 h-4 text-ink" />
                     </div>
-                    <h4 className="font-semibold text-sm mb-1.5" style={{ color: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}>{title}</h4>
-                    <p className="text-xs leading-relaxed" style={{ color: '#7A6F6A', fontFamily: 'DM Sans, sans-serif' }}>{desc}</p>
+                    <h4 className="font-semibold text-sm text-ink mb-1.5">{title}</h4>
+                    <p className="text-xs leading-relaxed text-[#7A6F6A]">{desc}</p>
                   </div>
                 ))}
               </div>
@@ -678,57 +602,55 @@ const MainLandingPage = () => {
       </section>
 
       {/* ══ SCHOOL REGISTRY ══ */}
-      <section id="schools" className="py-24" style={{ background: '#fff' }}>
+      <section id="schools" className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>Live Portals</p>
-                <h2 className="font-display" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', color: 'var(--navy)', fontFamily: 'Instrument Serif, serif' }}>Schools live on EduCore</h2>
+                <p className="eyebrow">Live portals</p>
+                <h2 className="font-display text-ink text-[clamp(1.8rem,3vw,2.6rem)]">Schools live on EduCore</h2>
               </div>
-              <p className="text-sm" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif', maxWidth: 280 }}>Click any school below to launch their live portal.</p>
+              <p className="text-sm text-stone-warm max-w-[280px]">Click any school below to launch their live portal.</p>
             </div>
           </Reveal>
           {loadingSchools ? (
             <div className="py-16 flex flex-col items-center gap-3">
-              <div className="w-8 h-8 rounded-full border-2 animate-spin" style={{ borderColor: 'var(--navy)', borderTopColor: 'transparent' }} />
-              <p className="text-sm" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>Loading school directory...</p>
+              <div className="w-8 h-8 rounded-full border-2 border-ink border-t-transparent animate-spin" />
+              <p className="text-sm text-stone-warm">Loading school directory…</p>
             </div>
           ) : schools.length === 0 ? (
-            <div className="py-16 text-center rounded-2xl" style={{ border: '1.5px dashed rgba(13,27,42,0.15)', background: 'var(--cream)' }}>
-              <Building2 className="w-10 h-10 mx-auto mb-4" style={{ color: 'rgba(13,27,42,0.2)' }} />
-              <h3 className="font-semibold mb-2" style={{ color: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}>No schools yet</h3>
-              <p className="text-sm mb-6" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>Be the first to onboard your school on EduCore.</p>
-              <button onClick={() => navigate('/super-admin')} className="px-6 py-3 text-white font-semibold text-sm rounded-lg" style={{ background: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>Onboard First School</button>
+            <div className="empty-state py-16 rounded-xl border border-dashed border-ink/15 bg-paper">
+              <Building2 className="w-10 h-10 mx-auto mb-4 text-ink/20" />
+              <h3 className="empty-state-title">No schools yet</h3>
+              <p className="text-sm mb-6">Be the first to onboard your school on EduCore.</p>
+              <button onClick={() => navigate('/super-admin')} className="btn btn-brand">Onboard first school</button>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {schools.map(school => (
                 <Reveal key={school._id || school.id}>
-                  <div className="rounded-xl p-5 transition-all cursor-pointer" style={{ border: '1.5px solid rgba(13,27,42,0.08)', background: '#fff' }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor='var(--navy)'; e.currentTarget.style.transform='translateY(-2px)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor='rgba(13,27,42,0.08)'; e.currentTarget.style.transform='translateY(0)'; }}>
+                  <div className="card card-pad h-full transition-colors hover:border-ink/40">
                     <div className="flex items-center gap-3.5 mb-4">
-                      <div className="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0" style={{ border: '1px solid rgba(13,27,42,0.1)' }}>
+                      <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-ink/10">
                         <img src={school.logoUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(school.schoolName)}&background=0D1B2A&color=fff&size=48&bold=true&format=svg`} alt={school.schoolName} className="w-full h-full object-cover"
                           onError={e => { e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(school.schoolName)}&background=0D1B2A&color=fff&size=48&bold=true&format=svg`; }} />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-sm leading-snug" style={{ color: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}>{school.schoolName}</h3>
-                        <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-semibold rounded" style={{ background: 'var(--cream)', color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>{school.plan || 'Starter'}</span>
+                        <h3 className="font-semibold text-sm leading-snug text-ink">{school.schoolName}</h3>
+                        <span className="badge badge-slate mt-1">{school.plan || 'Starter'}</span>
                       </div>
                     </div>
-                    <div className="flex items-center justify-between mb-4 text-xs" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>
-                      <span>🌐 {school.subdomain}.localhost</span>
+                    <div className="flex items-center justify-between mb-4 text-xs text-stone-warm">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Globe className="w-3.5 h-3.5" /> {school.subdomain}.localhost
+                      </span>
                       <div className="flex gap-1.5">
                         {school.primaryColor && <span className="w-4 h-4 rounded-full border border-white shadow-sm" style={{ background: school.primaryColor }} />}
                         {school.secondaryColor && <span className="w-4 h-4 rounded-full border border-white shadow-sm" style={{ background: school.secondaryColor }} />}
                       </div>
                     </div>
-                    <button onClick={() => launchTenant(school.subdomain)} className="w-full py-2.5 flex items-center justify-center gap-2 text-xs font-semibold rounded-lg transition-all" style={{ background: 'var(--navy)', color: '#fff', fontFamily: 'DM Sans, sans-serif' }}
-                      onMouseEnter={e => e.currentTarget.style.background='#152236'}
-                      onMouseLeave={e => e.currentTarget.style.background='var(--navy)'}>
-                      Launch Portal <ExternalLink className="w-3.5 h-3.5" />
+                    <button onClick={() => launchTenant(school.subdomain)} className="btn btn-ink w-full">
+                      Launch portal <ExternalLink className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </Reveal>
@@ -739,29 +661,27 @@ const MainLandingPage = () => {
       </section>
 
       {/* ══ TESTIMONIALS ══ */}
-      <section className="py-24 ledger-bg" style={{ background: 'var(--cream)' }}>
+      <section className="py-24 bg-paper">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>From the principals themselves</p>
-                <h2 className="font-display" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', color: 'var(--navy)', fontFamily: 'Instrument Serif, serif' }}>What school leaders say.</h2>
-              </div>
+            <div className="mb-14">
+              <p className="eyebrow">From the principals themselves</p>
+              <h2 className="font-display text-ink text-[clamp(1.8rem,3vw,2.6rem)]">What school leaders say.</h2>
             </div>
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map(({ quote, name, role, school, metric }, i) => (
               <Reveal key={name} delay={i * 100}>
-                <div className="flex flex-col h-full rounded-xl p-7" style={{ background: '#fff', border: '1.5px solid rgba(13,27,42,0.08)' }}>
-                  <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-md mb-5 self-start" style={{ background: 'rgba(196,97,58,0.1)', color: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>
+                <div className="card card-pad flex flex-col h-full">
+                  <div className="badge badge-brand self-start mb-5">
                     <TrendingUp className="w-3.5 h-3.5" /> {metric}
                   </div>
-                  <div className="font-display text-5xl leading-none mb-4 -ml-1" style={{ color: 'var(--cream-dark)', fontFamily: 'Instrument Serif, serif' }}>"</div>
-                  <p className="text-sm leading-relaxed mb-6 flex-1" style={{ color: '#4A4440', fontFamily: 'DM Sans, sans-serif' }}>{quote}</p>
-                  <div style={{ borderTop: '1px solid rgba(13,27,42,0.06)', paddingTop: '1rem' }}>
-                    <div className="font-semibold text-sm" style={{ color: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}>{name}</div>
-                    <div className="text-xs mt-0.5" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>{role}</div>
-                    <div className="text-xs mt-0.5" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>{school}</div>
+                  <div className="font-display text-5xl leading-none mb-4 -ml-1 text-paper-2">"</div>
+                  <p className="text-sm leading-relaxed mb-6 flex-1 text-[#4A4440]">{quote}</p>
+                  <div className="border-t border-ink/[0.06] pt-4">
+                    <div className="font-semibold text-sm text-ink">{name}</div>
+                    <div className="text-xs mt-0.5 text-stone-warm">{role}</div>
+                    <div className="text-xs mt-0.5 text-stone-warm">{school}</div>
                   </div>
                 </div>
               </Reveal>
@@ -771,42 +691,40 @@ const MainLandingPage = () => {
       </section>
 
       {/* ══ PRICING ══ */}
-      <section id="pricing" className="py-24" style={{ background: '#fff' }}>
+      <section id="pricing" className="py-24 bg-white">
         <div className="max-w-5xl mx-auto px-6 md:px-10">
           <Reveal>
             <div className="text-center mb-14">
-              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>Pricing</p>
-              <h2 className="font-display mb-4" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)', color: 'var(--navy)', fontFamily: 'Instrument Serif, serif' }}>Transparent pricing. No surprises.</h2>
-              <p className="text-base" style={{ color: '#5C5650', fontFamily: 'DM Sans, sans-serif' }}>Start free, scale when you need. No hidden fees, ever.</p>
+              <p className="eyebrow">Pricing</p>
+              <h2 className="font-display text-ink mb-4 text-[clamp(1.8rem,3vw,2.8rem)]">Transparent pricing. No surprises.</h2>
+              <p className="text-base text-stone-deep">Start free, scale when you need. No hidden fees, ever.</p>
             </div>
           </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
             {plans.map(({ name, price, period, featured, desc, features: feats, cta }, i) => (
               <Reveal key={name} delay={i * 80}>
-                <div className="flex flex-col h-full rounded-2xl p-7 transition-all" style={{ background: featured ? 'var(--navy)' : '#fff', border: featured ? '2px solid var(--navy)' : '1.5px solid rgba(13,27,42,0.1)', position: 'relative' }}>
-                  {featured && <div className="absolute -top-px left-7 right-7 h-0.5 rounded-b" style={{ background: 'var(--terra)' }} />}
+                <div className={`relative flex flex-col h-full rounded-xl p-7 border ${featured ? 'bg-ink border-ink' : 'bg-white border-ink/[0.12]'}`}>
+                  {featured && <div className="absolute top-0 left-7 right-7 h-0.5 bg-brand" />}
                   <div className="mb-6">
-                    <h3 className="font-semibold text-lg mb-1.5" style={{ color: featured ? '#fff' : 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}>
+                    <h3 className={`font-semibold text-lg mb-1.5 ${featured ? 'text-white' : 'text-ink'}`}>
                       {name}
-                      {featured && <span className="ml-2 text-xs font-semibold px-2 py-0.5 rounded" style={{ background: 'rgba(196,97,58,0.2)', color: 'var(--terra-light)', fontFamily: 'DM Sans, sans-serif' }}>Most chosen</span>}
+                      {featured && <span className="badge ml-2 bg-brand/20 text-brand-light border-transparent align-middle">Most chosen</span>}
                     </h3>
-                    <p className="text-sm leading-relaxed" style={{ color: featured ? 'rgba(255,255,255,0.55)' : '#7A6F6A', fontFamily: 'DM Sans, sans-serif' }}>{desc}</p>
+                    <p className={`text-sm leading-relaxed ${featured ? 'text-white/55' : 'text-[#7A6F6A]'}`}>{desc}</p>
                   </div>
                   <div className="mb-7">
-                    <span className="font-display text-4xl" style={{ color: featured ? '#fff' : 'var(--navy)', fontFamily: 'Instrument Serif, serif' }}>{price}</span>
-                    {period && <span className="text-sm ml-1" style={{ color: featured ? 'rgba(255,255,255,0.4)' : 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>{period}</span>}
+                    <span className={`font-display text-4xl ${featured ? 'text-white' : 'text-ink'}`}>{price}</span>
+                    {period && <span className={`text-sm ml-1 ${featured ? 'text-white/40' : 'text-stone-warm'}`}>{period}</span>}
                   </div>
                   <ul className="space-y-3 mb-8 flex-1">
                     {feats.map(f => (
                       <li key={f} className="flex items-center gap-2.5 text-sm">
-                        <Check className="w-3.5 h-3.5 flex-shrink-0" style={{ color: featured ? 'var(--terra-light)' : 'var(--terra)' }} />
-                        <span style={{ color: featured ? 'rgba(255,255,255,0.75)' : '#4A4440', fontFamily: 'DM Sans, sans-serif' }}>{f}</span>
+                        <Check className={`w-4 h-4 shrink-0 ${featured ? 'text-brand-light' : 'text-brand'}`} />
+                        <span className={featured ? 'text-white/75' : 'text-[#4A4440]'}>{f}</span>
                       </li>
                     ))}
                   </ul>
-                  <button onClick={() => navigate('/super-admin')} className="w-full py-3 rounded-lg font-semibold text-sm transition-all" style={{ background: featured ? 'var(--terra)' : 'transparent', color: featured ? '#fff' : 'var(--navy)', border: featured ? 'none' : '1.5px solid rgba(13,27,42,0.2)', fontFamily: 'DM Sans, sans-serif' }}
-                    onMouseEnter={e => { if(featured) e.currentTarget.style.background='#B5542F'; else e.currentTarget.style.borderColor='var(--navy)'; }}
-                    onMouseLeave={e => { if(featured) e.currentTarget.style.background='var(--terra)'; else e.currentTarget.style.borderColor='rgba(13,27,42,0.2)'; }}>
+                  <button onClick={() => navigate('/super-admin')} className={`btn w-full ${featured ? 'btn-brand' : 'btn-secondary'}`}>
                     {cta}
                   </button>
                 </div>
@@ -814,44 +732,42 @@ const MainLandingPage = () => {
             ))}
           </div>
           <Reveal>
-            <p className="text-center text-sm mt-8" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>All plans include a 14-day free trial. No credit card required. Cancel anytime.</p>
+            <p className="text-center text-sm mt-8 text-stone-warm">All plans include a 14-day free trial. No credit card required. Cancel anytime.</p>
           </Reveal>
         </div>
       </section>
 
-      <div className="rule-divider" />
-
       {/* ══ FAQ ══ */}
-      <section id="faq" className="py-24 ledger-bg" style={{ background: 'var(--cream)' }}>
+      <section id="faq" className="py-24 bg-paper">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-[35%_62%] gap-16">
             <Reveal>
               <div className="lg:sticky lg:top-28">
-                <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>FAQ</p>
-                <h2 className="font-display leading-tight mb-5" style={{ fontSize: 'clamp(1.8rem, 2.5vw, 2.4rem)', color: 'var(--navy)', fontFamily: 'Instrument Serif, serif' }}>
+                <p className="eyebrow">FAQ</p>
+                <h2 className="font-display text-ink leading-tight mb-5 text-[clamp(1.8rem,2.5vw,2.4rem)]">
                   Questions we hear from school admins.
                 </h2>
-                <p className="text-sm leading-relaxed mb-6" style={{ color: '#5C5650', fontFamily: 'DM Sans, sans-serif' }}>
+                <p className="text-sm leading-relaxed mb-6 text-stone-deep">
                   Can't find what you're looking for? Reach us at{' '}
-                  <a href="mailto:dhruvjpatel5@gmail.com" style={{ color: 'var(--terra)', textDecoration: 'underline' }}>dhruvjpatel5@gmail.com</a>
+                  <a href="mailto:dhruvjpatel5@gmail.com" className="text-brand underline underline-offset-2 hover:text-brand-hover">dhruvjpatel5@gmail.com</a>
                 </p>
               </div>
             </Reveal>
             <div>
               {faqs.map(({ q, a }, i) => (
                 <Reveal key={i} delay={i * 60}>
-                  <div className="border-b cursor-pointer" style={{ borderColor: 'rgba(13,27,42,0.1)' }} onClick={() => setActiveFaq(activeFaq === i ? null : i)}>
+                  <div className="border-b border-ink/10 cursor-pointer" onClick={() => setActiveFaq(activeFaq === i ? null : i)}>
                     <div className="flex items-start gap-5 py-6">
-                      <span className="faq-num mt-0.5 flex-shrink-0 w-6 text-right">{String(i+1).padStart(2,'0')}</span>
+                      <span className="font-display text-sm text-brand mt-0.5 shrink-0 w-6 text-right">{String(i+1).padStart(2,'0')}</span>
                       <div className="flex-1">
                         <div className="flex items-center justify-between gap-4">
-                          <h3 className="font-semibold text-sm leading-snug" style={{ color: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}>{q}</h3>
-                          <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 transition-all" style={{ background: activeFaq===i ? 'var(--navy)' : 'rgba(13,27,42,0.08)', transform: activeFaq===i ? 'rotate(180deg)' : 'rotate(0deg)' }}>
-                            <ChevronDown className="w-3.5 h-3.5" style={{ color: activeFaq===i ? '#fff' : 'var(--navy)' }} />
+                          <h3 className="font-semibold text-sm leading-snug text-ink">{q}</h3>
+                          <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-all ${activeFaq === i ? 'bg-ink rotate-180' : 'bg-ink/[0.08]'}`}>
+                            <ChevronDown className={`w-3.5 h-3.5 ${activeFaq === i ? 'text-white' : 'text-ink'}`} />
                           </div>
                         </div>
                         {activeFaq === i && (
-                          <p className="text-sm leading-relaxed mt-3 pr-10" style={{ color: '#5C5650', fontFamily: 'DM Sans, sans-serif' }}>{a}</p>
+                          <p className="text-sm leading-relaxed mt-3 pr-10 text-stone-deep">{a}</p>
                         )}
                       </div>
                     </div>
@@ -864,29 +780,29 @@ const MainLandingPage = () => {
       </section>
 
       {/* ══ CONTACT ══ */}
-      <section id="contact" className="py-24" style={{ background: '#fff', borderTop: '1px solid rgba(13,27,42,0.08)' }}>
+      <section id="contact" className="py-24 bg-white border-t border-ink/[0.08]">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
             <Reveal>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest mb-5" style={{ color: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}>Get in Touch</p>
-                <h2 className="font-display leading-tight mb-6" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', color: 'var(--navy)', fontFamily: 'Instrument Serif, serif' }}>Let's talk about your school.</h2>
-                <p className="text-base leading-relaxed mb-10" style={{ color: '#5C5650', fontFamily: 'DM Sans, sans-serif', maxWidth: 400 }}>
+                <p className="eyebrow">Get in touch</p>
+                <h2 className="font-display text-ink leading-tight mb-6 text-[clamp(1.8rem,3vw,2.6rem)]">Let's talk about your school.</h2>
+                <p className="text-base leading-relaxed mb-10 text-stone-deep max-w-[400px]">
                   Whether you need a custom enterprise plan or a personalized demo, our team is here to help your school go digital — without the complexity.
                 </p>
                 <div className="space-y-7">
                   {[
-                    { icon: Mail, label: 'Email Us', value: 'dhruvjpatel5@gmail.com' },
-                    { icon: Phone, label: 'Call Us', value: '+91 98249 34361' },
+                    { icon: Mail, label: 'Email us', value: 'dhruvjpatel5@gmail.com' },
+                    { icon: Phone, label: 'Call us', value: '+91 98249 34361' },
                     { icon: MapPin, label: 'Based in', value: 'Surat, Gujarat, India' },
                   ].map(({ icon: Icon, label, value }) => (
                     <div key={label} className="flex items-start gap-4">
-                      <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: 'var(--cream)', border: '1px solid rgba(13,27,42,0.08)' }}>
-                        <Icon className="w-4 h-4" style={{ color: 'var(--navy)' }} />
+                      <div className="w-9 h-9 rounded-lg bg-paper border border-ink/[0.08] flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4 text-ink" />
                       </div>
                       <div>
-                        <div className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>{label}</div>
-                        <div className="text-sm font-medium" style={{ color: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}>{value}</div>
+                        <div className="eyebrow" style={{ color: 'var(--color-stone-warm)' }}>{label}</div>
+                        <div className="text-sm font-medium text-ink">{value}</div>
                       </div>
                     </div>
                   ))}
@@ -894,47 +810,39 @@ const MainLandingPage = () => {
               </div>
             </Reveal>
             <Reveal delay={150}>
-              <div className="rounded-2xl p-8" style={{ background: 'var(--cream)', border: '1.5px solid rgba(13,27,42,0.08)' }}>
-                <h3 className="font-semibold text-lg mb-6" style={{ color: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}>Send a Message</h3>
+              <div className="rounded-xl p-8 bg-paper border border-ink/[0.08]">
+                <h3 className="font-semibold text-lg text-ink mb-6">Send a message</h3>
                 {contactStatus.success && (
-                  <div className="mb-5 p-4 rounded-xl flex items-start gap-3 text-sm" style={{ background: '#dcfce7', border: '1px solid #bbf7d0', color: '#15803d' }}>
-                    <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                    <p style={{ fontFamily: 'DM Sans, sans-serif' }}>Thanks! We'll get back to you within 24 hours.</p>
+                  <div className="alert alert-success mb-5">
+                    <CheckCircle className="w-4 h-4 shrink-0 mt-px" />
+                    <p>Thanks! We'll get back to you within 24 hours.</p>
                   </div>
                 )}
                 {contactStatus.error && (
-                  <div className="mb-5 p-4 rounded-xl flex items-start gap-3 text-sm" style={{ background: '#fee2e2', border: '1px solid #fecaca', color: '#dc2626' }}>
-                    <X className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                    <p style={{ fontFamily: 'DM Sans, sans-serif' }}>{contactStatus.error}</p>
+                  <div className="alert alert-error mb-5">
+                    <X className="w-4 h-4 shrink-0 mt-px" />
+                    <p>{contactStatus.error}</p>
                   </div>
                 )}
                 <form className="space-y-4" onSubmit={handleContactSubmit}>
                   <div className="grid grid-cols-2 gap-4">
-                    {[{ key: 'firstName', label: 'First Name', ph: 'Priya' }, { key: 'lastName', label: 'Last Name', ph: 'Sharma' }].map(({ key, label, ph }) => (
+                    {[{ key: 'firstName', label: 'First name', ph: 'Priya' }, { key: 'lastName', label: 'Last name', ph: 'Sharma' }].map(({ key, label, ph }) => (
                       <div key={key}>
-                        <label className="block text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>{label}</label>
-                        <input type="text" required placeholder={ph} value={contactForm[key]} onChange={e => setContactForm({ ...contactForm, [key]: e.target.value })} className="w-full px-4 py-3 rounded-lg text-sm" style={{ background: '#fff', border: '1.5px solid rgba(13,27,42,0.12)', color: 'var(--ink)', fontFamily: 'DM Sans, sans-serif', outline: 'none' }}
-                          onFocus={e => e.target.style.borderColor='var(--navy)'}
-                          onBlur={e => e.target.style.borderColor='rgba(13,27,42,0.12)'} />
+                        <label className="label" htmlFor={`contact-${key}`}>{label}</label>
+                        <input id={`contact-${key}`} type="text" required placeholder={ph} value={contactForm[key]} onChange={e => setContactForm({ ...contactForm, [key]: e.target.value })} className="input" />
                       </div>
                     ))}
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>Email Address</label>
-                    <input type="email" required placeholder="principal@school.com" value={contactForm.email} onChange={e => setContactForm({ ...contactForm, email: e.target.value })} className="w-full px-4 py-3 rounded-lg text-sm" style={{ background: '#fff', border: '1.5px solid rgba(13,27,42,0.12)', color: 'var(--ink)', fontFamily: 'DM Sans, sans-serif', outline: 'none' }}
-                      onFocus={e => e.target.style.borderColor='var(--navy)'}
-                      onBlur={e => e.target.style.borderColor='rgba(13,27,42,0.12)'} />
+                    <label className="label" htmlFor="contact-email">Email address</label>
+                    <input id="contact-email" type="email" required placeholder="principal@school.com" value={contactForm.email} onChange={e => setContactForm({ ...contactForm, email: e.target.value })} className="input" />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>Message</label>
-                    <textarea required rows={4} placeholder="Tell us about your school and what you're looking for..." value={contactForm.message} onChange={e => setContactForm({ ...contactForm, message: e.target.value })} className="w-full px-4 py-3 rounded-lg text-sm resize-none" style={{ background: '#fff', border: '1.5px solid rgba(13,27,42,0.12)', color: 'var(--ink)', fontFamily: 'DM Sans, sans-serif', outline: 'none' }}
-                      onFocus={e => e.target.style.borderColor='var(--navy)'}
-                      onBlur={e => e.target.style.borderColor='rgba(13,27,42,0.12)'} />
+                    <label className="label" htmlFor="contact-message">Message</label>
+                    <textarea id="contact-message" required rows={4} placeholder="Tell us about your school and what you're looking for..." value={contactForm.message} onChange={e => setContactForm({ ...contactForm, message: e.target.value })} className="textarea resize-none" />
                   </div>
-                  <button type="submit" disabled={contactStatus.loading} className="w-full py-3.5 rounded-lg font-semibold text-sm text-white transition-all disabled:opacity-60" style={{ background: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}
-                    onMouseEnter={e => { if(!contactStatus.loading) e.currentTarget.style.background='#152236'; }}
-                    onMouseLeave={e => e.currentTarget.style.background='var(--navy)'}>
-                    {contactStatus.loading ? 'Sending...' : 'Send Message'}
+                  <button type="submit" disabled={contactStatus.loading} className="btn btn-ink btn-lg w-full">
+                    {contactStatus.loading ? 'Sending…' : 'Send message'}
                   </button>
                 </form>
               </div>
@@ -944,31 +852,25 @@ const MainLandingPage = () => {
       </section>
 
       {/* ══ FINAL CTA ══ */}
-      <section className="py-24 ledger-bg-dark relative overflow-hidden" style={{ background: 'var(--navy)' }}>
-        <div className="absolute top-12 left-0 right-0 h-px" style={{ background: 'rgba(255,255,255,0.05)' }} />
-        <div className="absolute bottom-12 left-0 right-0 h-px" style={{ background: 'rgba(255,255,255,0.05)' }} />
-        <div className="relative max-w-4xl mx-auto px-6 text-center">
+      <section className="py-24 bg-ink">
+        <div className="max-w-4xl mx-auto px-6 text-center">
           <Reveal>
-            <h2 className="font-display leading-tight mb-6" style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)', color: '#fff', fontFamily: 'Instrument Serif, serif' }}>
+            <h2 className="font-display text-white leading-tight mb-6 text-[clamp(2.2rem,4.5vw,3.8rem)]">
               Give your school the digital infrastructure it deserves.
             </h2>
           </Reveal>
           <Reveal delay={100}>
-            <p className="text-base md:text-lg leading-relaxed mb-10 max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.55)', fontFamily: 'DM Sans, sans-serif' }}>
+            <p className="text-base md:text-lg leading-relaxed mb-10 max-w-2xl mx-auto text-white/55">
               Join 500+ schools already running on EduCore. Set up your portal today — it's free to start, no credit card required.
             </p>
           </Reveal>
           <Reveal delay={200}>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <button onClick={() => navigate('/super-admin')} className="flex items-center gap-2 px-8 py-4 text-base font-semibold text-white rounded-lg transition-all" style={{ background: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}
-                onMouseEnter={e => { e.currentTarget.style.background='#B5542F'; e.currentTarget.style.transform='translateY(-1px)'; }}
-                onMouseLeave={e => { e.currentTarget.style.background='var(--terra)'; e.currentTarget.style.transform='translateY(0)'; }}>
-                Get Started Free <ArrowRight className="w-5 h-5" />
+              <button onClick={() => navigate('/super-admin')} className="btn btn-brand btn-lg">
+                Get started free <ArrowRight className="w-5 h-5" />
               </button>
-              <a href="#schools" className="flex items-center gap-2 px-8 py-4 text-base font-semibold rounded-lg transition-all" style={{ color: '#fff', border: '1.5px solid rgba(255,255,255,0.2)', fontFamily: 'DM Sans, sans-serif' }}
-                onMouseEnter={e => e.currentTarget.style.borderColor='rgba(255,255,255,0.5)'}
-                onMouseLeave={e => e.currentTarget.style.borderColor='rgba(255,255,255,0.2)'}>
-                Browse Active Schools <ArrowUpRight className="w-4 h-4" />
+              <a href="#schools" className="btn btn-lg border border-white/25 text-white hover:border-white/60 hover:bg-white/5">
+                Browse active schools <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
           </Reveal>
@@ -976,17 +878,15 @@ const MainLandingPage = () => {
       </section>
 
       {/* ══ FOOTER ══ */}
-      <footer className="pt-16 pb-8" style={{ background: '#060E16', borderTop: '1px solid rgba(255,255,255,0.04)' }}>
+      <footer className="pt-16 pb-8 bg-ink-deep border-t border-white/[0.04]">
         <div className="max-w-7xl mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-14">
             <div className="md:col-span-1">
-              <img src={logo} alt="EduCore" className="h-8 mb-4" style={{ filter: 'brightness(10)', opacity: 0.75 }} />
-              <p className="text-sm leading-relaxed mb-5" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: 'DM Sans, sans-serif' }}>India's most trusted school management SaaS — giving every school a branded, secure digital home.</p>
+              <img src={logo} alt="EduCore" className="h-8 mb-4 brightness-[10] opacity-75" />
+              <p className="text-sm leading-relaxed mb-5 text-white/35">India's most trusted school management SaaS — giving every school a branded, secure digital home.</p>
               <div className="flex gap-3">
                 {[FacebookIcon, TwitterIcon, LinkedinIcon].map((Icon, i) => (
-                  <a key={i} href="#" className="w-8 h-8 rounded-md flex items-center justify-center transition-colors" style={{ background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.4)' }}
-                    onMouseEnter={e => { e.currentTarget.style.background='rgba(255,255,255,0.12)'; e.currentTarget.style.color='#fff'; }}
-                    onMouseLeave={e => { e.currentTarget.style.background='rgba(255,255,255,0.06)'; e.currentTarget.style.color='rgba(255,255,255,0.4)'; }}>
+                  <a key={i} href="#" aria-label="Social link" className="w-8 h-8 rounded-md bg-white/[0.06] text-white/40 hover:bg-white/[0.12] hover:text-white flex items-center justify-center transition-colors">
                     <Icon />
                   </a>
                 ))}
@@ -998,20 +898,16 @@ const MainLandingPage = () => {
               { heading: 'For Schools', links: [{ label: 'Admin Login', href: '/super-admin' }, { label: 'Onboard Your School', href: '/super-admin' }, { label: 'FAQ', href: '#faq' }] },
             ].map(({ heading, links }) => (
               <div key={heading}>
-                <h4 className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'rgba(255,255,255,0.3)', fontFamily: 'DM Sans, sans-serif' }}>{heading}</h4>
+                <h4 className="eyebrow" style={{ color: 'rgba(255,255,255,0.3)' }}>{heading}</h4>
                 <ul className="space-y-2.5">
                   {links.map(({ label, href }) => (
                     <li key={label}>
                       {href.startsWith('/') ? (
-                        <Link to={href} className="text-sm transition-colors" style={{ color: 'rgba(255,255,255,0.45)', fontFamily: 'DM Sans, sans-serif' }}
-                          onMouseEnter={e => e.currentTarget.style.color='#fff'}
-                          onMouseLeave={e => e.currentTarget.style.color='rgba(255,255,255,0.45)'}>
+                        <Link to={href} className="text-sm text-white/45 hover:text-white transition-colors">
                           {label}
                         </Link>
                       ) : (
-                        <a href={href} className="text-sm transition-colors" style={{ color: 'rgba(255,255,255,0.45)', fontFamily: 'DM Sans, sans-serif' }}
-                          onMouseEnter={e => e.currentTarget.style.color='#fff'}
-                          onMouseLeave={e => e.currentTarget.style.color='rgba(255,255,255,0.45)'}>
+                        <a href={href} className="text-sm text-white/45 hover:text-white transition-colors">
                           {label}
                         </a>
                       )}
@@ -1021,11 +917,11 @@ const MainLandingPage = () => {
               </div>
             ))}
           </div>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 text-xs" style={{ borderTop: '1px solid rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.2)', fontFamily: 'DM Sans, sans-serif' }}>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 text-xs border-t border-white/[0.06] text-white/25">
             <span>© {new Date().getFullYear()} EduCore. All rights reserved. Built with care in Surat, Gujarat.</span>
             <div className="flex gap-5">
-              <Link to="/privacy-policy" style={{ color: 'rgba(255,255,255,0.25)' }}>Privacy Policy</Link>
-              <Link to="/terms-of-service" style={{ color: 'rgba(255,255,255,0.25)' }}>Terms of Service</Link>
+              <Link to="/privacy-policy" className="hover:text-white/60 transition-colors">Privacy Policy</Link>
+              <Link to="/terms-of-service" className="hover:text-white/60 transition-colors">Terms of Service</Link>
             </div>
           </div>
         </div>

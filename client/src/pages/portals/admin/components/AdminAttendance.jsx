@@ -61,11 +61,11 @@ const AdminAttendance = () => {
   const sectionOptions = selectedClass?.sections || [];
 
   const kpiCards = [
-    { title: 'Total Students', value: report?.totalStudents ?? 0, icon: Users, color: '#0D1B2A', bgColor: 'bg-[#0D1B2A]/10' },
-    { title: 'Present', value: report?.present ?? 0, icon: UserCheck, color: '#10B981', bgColor: 'bg-emerald-500/10' },
-    { title: 'Late', value: report?.late ?? 0, icon: Clock, color: '#D97706', bgColor: 'bg-amber-500/10' },
-    { title: 'Absent', value: report?.absent ?? 0, icon: UserX, color: '#DC2626', bgColor: 'bg-red-500/10' },
-    { title: 'Attendance Rate', value: `${report?.percentage ?? '0.0'}%`, icon: Activity, color: '#C4613A', bgColor: 'bg-[#C4613A]/10' }
+    { title: 'Total students', value: report?.totalStudents ?? 0, icon: Users, chip: 'bg-primary/10 text-primary' },
+    { title: 'Present', value: report?.present ?? 0, icon: UserCheck, chip: 'bg-emerald-500/10 text-emerald-600' },
+    { title: 'Late', value: report?.late ?? 0, icon: Clock, chip: 'bg-amber-500/10 text-amber-600' },
+    { title: 'Absent', value: report?.absent ?? 0, icon: UserX, chip: 'bg-red-500/10 text-red-600' },
+    { title: 'Attendance rate', value: `${report?.percentage ?? '0.0'}%`, icon: Activity, chip: 'bg-slate-900/[0.06] text-slate-700' }
   ];
 
   const maxTrend = Math.max(100, ...(report?.trend || []).map(t => parseFloat(t.percentage) || 0));
@@ -74,32 +74,32 @@ const AdminAttendance = () => {
     <div className="admin-portal-root space-y-6 pb-12">
 
       {/* ── Header + Filters ── */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+      <div className="card card-pad space-y-4">
         <div>
-          <h2 className="text-xl font-extrabold text-[#0D1B2A] tracking-tight flex items-center gap-2">
-            <CalendarDays className="w-5 h-5 text-[#C4613A]" />
+          <h2 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+            <CalendarDays className="w-5 h-5 text-primary" />
             School Attendance Report
           </h2>
-          <p className="text-xs text-slate-500 mt-1">Daily attendance across every class and section of your school.</p>
+          <p className="page-sub">Daily attendance across every class and section of your school.</p>
         </div>
 
         <div className="flex flex-wrap items-end gap-3">
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-1.5">Date</label>
+            <label className="label">Date</label>
             <input
               type="date"
               value={date}
               max={today}
               onChange={e => setDate(e.target.value)}
-              className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-[#0D1B2A] focus:outline-none focus:border-[#C4613A]"
+              className="input"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-1.5">Class</label>
+            <label className="label">Class</label>
             <select
               value={classId}
               onChange={e => { setClassId(e.target.value); setSection(''); }}
-              className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-[#0D1B2A] focus:outline-none focus:border-[#C4613A] bg-white"
+              className="select"
             >
               <option value="">All Classes</option>
               {classes.map(c => (
@@ -108,12 +108,12 @@ const AdminAttendance = () => {
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-1.5">Section</label>
+            <label className="label">Section</label>
             <select
               value={section}
               onChange={e => setSection(e.target.value)}
               disabled={!classId}
-              className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-[#0D1B2A] focus:outline-none focus:border-[#C4613A] bg-white disabled:opacity-50"
+              className="select"
             >
               <option value="">All Sections</option>
               {sectionOptions.map(s => (
@@ -123,21 +123,21 @@ const AdminAttendance = () => {
           </div>
           {report && (
             <p className="text-[11px] font-semibold text-slate-400 pb-2">
-              {report.marked} of {report.totalStudents} students marked • {report.unmarked} unmarked
+              {report.marked} of {report.totalStudents} students marked · {report.unmarked} unmarked
             </p>
           )}
         </div>
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs font-semibold">
+        <div className="alert alert-error">
           {error}
         </div>
       )}
 
       {loading ? (
         <div className="flex items-center justify-center min-h-[300px]">
-          <div className="w-8 h-8 border-4 border-stone-200 border-t-[#C4613A] rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-slate-200 border-t-primary rounded-full animate-spin" />
         </div>
       ) : report ? (
         <>
@@ -146,13 +146,13 @@ const AdminAttendance = () => {
             {kpiCards.map(card => {
               const Icon = card.icon;
               return (
-                <div key={card.title} className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex items-center justify-between">
-                  <div className="space-y-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400">{card.title}</span>
-                    <p className="text-2xl font-black text-[#0D1B2A] tracking-tight">{card.value}</p>
+                <div key={card.title} className="card card-pad flex items-start justify-between gap-3">
+                  <div>
+                    <p className="stat-label">{card.title}</p>
+                    <p className="stat-value mt-1.5">{card.value}</p>
                   </div>
-                  <div className={`w-11 h-11 rounded-2xl flex items-center justify-center ${card.bgColor} shrink-0`}>
-                    <Icon className="w-5 h-5" style={{ color: card.color }} />
+                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${card.chip} shrink-0`}>
+                    <Icon className="w-5 h-5" />
                   </div>
                 </div>
               );
@@ -162,39 +162,39 @@ const AdminAttendance = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
             {/* ── Per-Class Breakdown ── */}
-            <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
-              <div className="border-b border-slate-100 pb-4">
-                <h3 className="text-base font-extrabold text-[#0D1B2A]">Class-wise Breakdown</h3>
-                <p className="text-xs text-slate-500">Attendance by class and section for the selected day</p>
+            <div className="card lg:col-span-2">
+              <div className="card-header">
+                <div>
+                  <h3 className="card-title">Class-wise breakdown</h3>
+                  <p className="card-sub">Attendance by class and section for the selected day</p>
+                </div>
               </div>
               {report.byClass.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-400">No classes or students found for this filter.</div>
+                <div className="empty-state"><p className="empty-state-title">Nothing to show</p><p className="text-[13px]">No classes or students found for this filter.</p></div>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+                  <table className="data-table">
+                    <thead>
                       <tr>
-                        <th className="px-4 py-2.5 rounded-l-xl">Class</th>
-                        <th className="px-4 py-2.5">Section</th>
-                        <th className="px-4 py-2.5">Total</th>
-                        <th className="px-4 py-2.5">Present</th>
-                        <th className="px-4 py-2.5">Late</th>
-                        <th className="px-4 py-2.5">Absent</th>
-                        <th className="px-4 py-2.5 rounded-r-xl">Rate</th>
+                        <th>Class</th>
+                        <th>Section</th>
+                        <th className="num">Total</th>
+                        <th className="num">Present</th>
+                        <th className="num">Late</th>
+                        <th className="num">Absent</th>
+                        <th className="num">Rate</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 font-medium">
+                    <tbody>
                       {report.byClass.map(row => (
                         <tr key={`${row.classId}-${row.section}`} className="hover:bg-slate-50/60 transition-colors">
-                          <td className="px-4 py-3 font-semibold text-[#0D1B2A]">{row.className}</td>
-                          <td className="px-4 py-3">
-                            <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-bold border border-slate-200">{row.section}</span>
-                          </td>
-                          <td className="px-4 py-3 text-slate-600">{row.total}</td>
-                          <td className="px-4 py-3 text-emerald-600 font-bold">{row.present}</td>
-                          <td className="px-4 py-3 text-amber-600 font-bold">{row.late}</td>
-                          <td className="px-4 py-3 text-red-500 font-bold">{row.absent}</td>
-                          <td className="px-4 py-3 font-bold text-[#0D1B2A]">{row.percentage}%</td>
+                          <td className="font-semibold text-slate-900">{row.className}</td>
+                          <td><span className="badge badge-slate">{row.section}</span></td>
+                          <td className="num text-slate-600">{row.total}</td>
+                          <td className="num text-emerald-600 font-semibold">{row.present}</td>
+                          <td className="num text-amber-600 font-semibold">{row.late}</td>
+                          <td className="num text-red-500 font-semibold">{row.absent}</td>
+                          <td className="num font-semibold text-slate-900">{row.percentage}%</td>
                         </tr>
                       ))}
                     </tbody>
@@ -204,69 +204,71 @@ const AdminAttendance = () => {
             </div>
 
             {/* ── 7-Day Trend ── */}
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
-              <div className="border-b border-slate-100 pb-4">
-                <h3 className="text-base font-extrabold text-[#0D1B2A]">Last 7 Days</h3>
-                <p className="text-xs text-slate-500">Overall school attendance rate</p>
+            <div className="card">
+              <div className="card-header">
+                <div>
+                  <h3 className="card-title">Last 7 days</h3>
+                  <p className="card-sub">Overall school attendance rate</p>
+                </div>
               </div>
-              <div className="flex items-end justify-between gap-2 h-36 pt-2">
+              <div className="flex items-end justify-between gap-2 h-36 px-5 pt-4">
                 {(report.trend || []).map(day => {
                   const pct = parseFloat(day.percentage) || 0;
                   const isSelected = day.date === report.date;
                   return (
                     <div key={day.date} className="flex-1 flex flex-col items-center gap-1.5 min-w-0">
-                      <span className={`text-[10px] font-bold ${isSelected ? 'text-[#C4613A]' : 'text-slate-400'}`}>{day.percentage}%</span>
+                      <span className={`text-[10px] font-bold ${isSelected ? 'text-primary' : 'text-slate-400'}`}>{day.percentage}%</span>
                       <div className="w-full max-w-[26px] bg-slate-100 rounded-t-lg flex items-end" style={{ height: '84px' }}>
                         <div
                           className="w-full rounded-t-lg transition-all"
-                          style={{ height: `${(pct / maxTrend) * 100}%`, background: isSelected ? '#C4613A' : '#0D1B2A', opacity: isSelected ? 1 : 0.55, minHeight: pct > 0 ? '4px' : '0' }}
+                          style={{ height: `${(pct / maxTrend) * 100}%`, background: isSelected ? 'var(--color-primary)' : 'var(--color-ink)', opacity: isSelected ? 1 : 0.45, minHeight: pct > 0 ? '4px' : '0' }}
                         />
                       </div>
-                      <span className="text-[9px] font-semibold text-slate-400 uppercase">
+                      <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">
                         {new Date(`${day.date}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short' })}
                       </span>
                     </div>
                   );
                 })}
               </div>
-              <p className="text-[10px] text-slate-400 font-medium">
+              <p className="text-[11px] text-slate-400 px-5 pb-5 -mt-1">
                 Trend always reflects the whole school, even when the table above is filtered.
               </p>
             </div>
           </div>
 
           {/* ── Absent Students ── */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
-            <div className="border-b border-slate-100 pb-4">
-              <h3 className="text-base font-extrabold text-[#0D1B2A]">Absent Students</h3>
-              <p className="text-xs text-slate-500">Students marked absent on {new Date(`${report.date}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+          <div className="card">
+            <div className="card-header">
+              <div>
+                <h3 className="card-title">Absent students</h3>
+                <p className="card-sub">Students marked absent on {new Date(`${report.date}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+              </div>
             </div>
             {report.absentStudents.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-400">No absences recorded for this day. 🎉</div>
+              <div className="empty-state"><p className="empty-state-title">Full attendance</p><p className="text-[13px]">No absences recorded for this day.</p></div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+                <table className="data-table">
+                  <thead>
                     <tr>
-                      <th className="px-4 py-2.5 rounded-l-xl">Student Name</th>
-                      <th className="px-4 py-2.5">Admission No</th>
-                      <th className="px-4 py-2.5">Class & Sec</th>
-                      <th className="px-4 py-2.5 rounded-r-xl">Guardian Contact</th>
+                      <th>Student name</th>
+                      <th>Admission no.</th>
+                      <th>Class & section</th>
+                      <th>Guardian contact</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 font-medium">
+                  <tbody>
                     {report.absentStudents.map(stud => (
                       <tr key={stud._id} className="hover:bg-slate-50/60 transition-colors">
-                        <td className="px-4 py-3 font-semibold text-[#0D1B2A]">{stud.name}</td>
-                        <td className="px-4 py-3 font-mono font-bold text-slate-700">{stud.admissionNo}</td>
-                        <td className="px-4 py-3">
-                          <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-bold border border-slate-200">
-                            {stud.className} - {stud.section}
-                          </span>
+                        <td className="font-semibold text-slate-900">{stud.name}</td>
+                        <td className="tnum font-medium text-slate-600">{stud.admissionNo}</td>
+                        <td>
+                          <span className="badge badge-slate">{stud.className} – {stud.section}</span>
                         </td>
-                        <td className="px-4 py-3 text-slate-600">
+                        <td className="text-slate-500">
                           <span className="inline-flex items-center gap-1.5">
-                            <Phone className="w-3.5 h-3.5 text-[#C4613A]" />
+                            <Phone className="w-3.5 h-3.5 text-primary" />
                             {stud.parentPhone || '—'}
                           </span>
                         </td>

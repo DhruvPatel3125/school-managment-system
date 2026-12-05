@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { TenantThemeProvider, useTenantTheme } from './context/TenantThemeContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { AlertTriangle } from 'lucide-react';
 import ProtectedRoute from './components/ProtectedRoute';
 import BaseLayout from './layouts/BaseLayout';
 import Home from './pages/Home';
@@ -23,10 +24,10 @@ const AppContent = () => {
 
   if (tenantLoading || authLoading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center space-y-4" style={{ background: '#0D1B2A', fontFamily: 'DM Sans, -apple-system, sans-serif' }}>
-        <div className="w-8 h-8 rounded-full border-2 animate-spin" style={{ borderColor: 'rgba(255,255,255,0.12)', borderTopColor: '#C4613A' }} />
-        <p className="text-xs font-semibold uppercase tracking-widest animate-pulse" style={{ color: 'rgba(255,255,255,0.35)' }}>
-          Initializing EduCore...
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-ink">
+        <div className="w-8 h-8 rounded-full border-2 border-white/15 border-t-brand-light animate-spin" />
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/40 animate-pulse">
+          Initializing EduCore
         </p>
       </div>
     );
@@ -34,16 +35,14 @@ const AppContent = () => {
 
   if (tenantError) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center" style={{ background: '#0D1B2A', fontFamily: 'DM Sans, -apple-system, sans-serif' }}>
-        <div className="text-5xl mb-5">⚠</div>
-        <h2 className="text-xl font-semibold mb-2" style={{ color: '#E8957A' }}>Connection Failed</h2>
-        <p className="text-sm max-w-md mb-6" style={{ color: 'rgba(255,255,255,0.4)' }}>{tenantError}</p>
-        <button
-          onClick={() => window.location.reload()}
-          className="px-5 py-2.5 rounded-lg text-white font-semibold text-sm transition-all active:scale-95"
-          style={{ background: '#C4613A' }}
-        >
-          Retry Connection
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-ink">
+        <div className="w-12 h-12 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-5">
+          <AlertTriangle className="w-5 h-5 text-brand-light" />
+        </div>
+        <h2 className="text-xl font-semibold text-white mb-2 tracking-tight">Connection failed</h2>
+        <p className="text-sm max-w-md mb-7 text-white/50 leading-relaxed">{tenantError}</p>
+        <button onClick={() => window.location.reload()} className="btn btn-brand btn-lg">
+          Retry connection
         </button>
       </div>
     );

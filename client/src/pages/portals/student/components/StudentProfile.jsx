@@ -39,7 +39,7 @@ const StudentProfile = ({ studentDashData, user }) => {
         {/* Personal Details */}
         <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 space-y-3.5">
           <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-200 pb-2">
-            <User className="w-3.5 h-3.5 text-slate-450" />
+            <User className="w-3.5 h-3.5 text-slate-400" />
             <span>Personal Information</span>
           </h4>
           <div className="space-y-3 text-xs text-slate-600 font-medium">
@@ -71,7 +71,7 @@ const StudentProfile = ({ studentDashData, user }) => {
         {/* Academic Details */}
         <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 space-y-3.5">
           <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-200 pb-2">
-            <GraduationCap className="w-4 h-4 text-slate-450" />
+            <GraduationCap className="w-4 h-4 text-slate-400" />
             <span>Academic Records</span>
           </h4>
           <div className="space-y-3 text-xs text-slate-600 font-medium">
@@ -99,7 +99,7 @@ const StudentProfile = ({ studentDashData, user }) => {
         {/* Guardian / Emergency Info */}
         <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 space-y-3.5 md:col-span-2">
           <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-200 pb-2">
-            <Phone className="w-3.5 h-3.5 text-slate-450" />
+            <Phone className="w-3.5 h-3.5 text-slate-400" />
             <span>Guardian & Contact Info</span>
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600 font-medium">

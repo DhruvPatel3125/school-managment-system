@@ -93,8 +93,8 @@ const TeacherAssignments = ({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Left side: Create Assignment Form */}
-      <div className="glass-card p-5 rounded-2xl border border-slate-200 shadow-sm bg-white space-y-4 lg:col-span-1 h-fit">
-        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1">
+      <div className="p-5 rounded-xl border border-slate-200 shadow-sm bg-white space-y-4 lg:col-span-1 h-fit">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1">
           <Plus className="w-4 h-4" /> Create Homework Assignment
         </h3>
 
@@ -197,22 +197,22 @@ const TeacherAssignments = ({
 
       {/* Right side: Created Assignments & Submissions List */}
       <div className="space-y-4 lg:col-span-2">
-        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Assignments & Submissions</h3>
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Assignments & Submissions</h3>
 
         {teacherAssignments.length === 0 ? (
-          <div className="glass-card p-12 text-center text-slate-400 text-xs rounded-xl border border-slate-200">
+          <div className="p-12 text-center text-slate-400 text-xs rounded-xl border border-slate-200">
             No assignments published yet. Use the dispatcher to create one.
           </div>
         ) : (
           <div className="space-y-4">
             {teacherAssignments.map((asg) => (
-              <div key={asg._id} className="glass-card p-5 rounded-2xl border border-slate-200 shadow-sm bg-white space-y-4">
+              <div key={asg._id} className="p-5 rounded-xl border border-slate-200 shadow-sm bg-white space-y-4">
                 <div className="flex items-start justify-between">
                   <div>
-                    <span className="text-[9px] font-bold uppercase tracking-wider bg-blue-50 text-primary px-2 py-0.5 rounded">
+                    <span className="text-[9px] font-bold uppercase tracking-wider bg-primary/10 text-primary px-2 py-0.5 rounded">
                       {asg.classId?.name} ({asg.section}) - {asg.subject}
                     </span>
-                    <h4 className="font-extrabold text-sm text-slate-900 mt-1.5">{asg.title}</h4>
+                    <h4 className="font-bold text-sm text-slate-900 mt-1.5">{asg.title}</h4>
                     <p className="text-xs text-slate-500 mt-0.5">Due Date: {new Date(asg.dueDate).toLocaleDateString()}</p>
                   </div>
                   <span className="text-[10px] text-slate-500 font-bold bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
@@ -227,7 +227,7 @@ const TeacherAssignments = ({
                       {asg.submissions.map(sub => (
                         <div key={sub.studentId?._id} className="flex items-center justify-between p-3 rounded-xl border border-slate-100 bg-slate-50 hover:border-slate-300 transition-colors">
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-blue-50 text-primary flex items-center justify-center font-bold text-xs uppercase shadow-sm">
+                            <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-xs uppercase shadow-sm">
                               {sub.studentId?.name?.charAt(0) || 'S'}
                             </div>
                             <div>
@@ -267,14 +267,14 @@ const TeacherAssignments = ({
       {/* MODAL: Evaluate Grade submission */}
       {gradeSubmissionModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-white rounded-2xl p-6 border border-slate-200 shadow-2xl relative">
+          <div className="w-full max-w-md bg-white rounded-xl p-6 border border-slate-200 shadow-modal relative">
             <h3 className="text-base font-bold text-slate-900 mb-1 flex items-center gap-1.5">
-              <Award className="w-4 h-4 text-indigo-500" /> Grade Homework Submission
+              <Award className="w-4 h-4 text-primary" /> Grade Homework Submission
             </h3>
             <p className="text-[10px] text-slate-400 uppercase tracking-wider mb-3">Student: {gradeSubmissionModal.studentName}</p>
 
             <div className="bg-slate-50/60 p-3 rounded-lg border border-slate-100 text-xs space-y-1 mb-4">
-              <span className="text-[9px] text-slate-500 uppercase font-black tracking-wider block">Submitted Answer Response:</span>
+              <span className="text-[9px] text-slate-500 uppercase font-bold tracking-wider block">Submitted Answer Response:</span>
               <p className="text-slate-700 font-sans italic leading-relaxed">
                 "{gradeSubmissionModal.answerText}"
               </p>

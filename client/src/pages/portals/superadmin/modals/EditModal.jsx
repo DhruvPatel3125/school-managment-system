@@ -20,7 +20,7 @@ const EditModal = ({ school, onClose, onSuccess }) => {
   const [step, setStep]           = useState(1);
   const [name, setName]           = useState(school?.schoolName || '');
   const [logoUrl, setLogoUrl]     = useState(school?.logoUrl || '');
-  const [primary, setPrimary]     = useState(school?.primaryColor || '#2563EB');
+  const [primary, setPrimary]     = useState(school?.primaryColor || '#0D1B2A');
   const [secondary, setSecondary] = useState(school?.secondaryColor || '#16A34A');
   const [status, setStatus]       = useState(school?.status || 'active');
   const [plan, setPlan]           = useState(school?.plan || 'starter');

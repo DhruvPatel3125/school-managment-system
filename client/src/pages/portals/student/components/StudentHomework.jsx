@@ -122,7 +122,7 @@ const StudentHomework = ({ studentAssignments, fetchStudentAssignments, fetchStu
                     <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 text-[9px] font-bold uppercase tracking-wider">
                       {asg.subject}
                     </span>
-                    <span className="text-[10px] text-slate-450 font-medium">
+                    <span className="text-[10px] text-slate-400 font-medium">
                       Due: {new Date(asg.dueDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                     </span>
                   </div>
@@ -135,7 +135,7 @@ const StudentHomework = ({ studentAssignments, fetchStudentAssignments, fetchStu
                     isGraded
                       ? 'bg-emerald-50 border-emerald-250 text-emerald-700'
                       : isSubmitted
-                        ? 'bg-blue-50 border-blue-200 text-blue-700'
+                        ? 'bg-primary/5 border-primary/30 text-primary'
                         : 'bg-amber-50 border-amber-200 text-amber-700'
                   }`}>
                     {asg.submissionStatus}

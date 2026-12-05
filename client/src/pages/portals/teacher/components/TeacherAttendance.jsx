@@ -48,7 +48,7 @@ const TeacherAttendance = ({
   };
 
   return (
-    <div className="glass-card p-6 rounded-2xl border border-slate-200 shadow-sm bg-white space-y-6">
+    <div className="p-6 rounded-xl border border-slate-200 shadow-sm bg-white space-y-6">
       {/* Roster Controls */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs font-semibold">
         <div>

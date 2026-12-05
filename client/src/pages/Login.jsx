@@ -1,60 +1,12 @@
 import React, { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTenantTheme } from '../context/TenantThemeContext';
 import {
-  Eye, EyeOff, ArrowRight, Shield,
-  CheckCircle, Info, Mail, Lock
+  Eye, EyeOff, ArrowRight, ArrowLeft, ShieldCheck,
+  Check, Info, Mail, Lock, AlertTriangle
 } from 'lucide-react';
 import logo from '../assets/logo.svg';
-
-/* ── Design tokens (same as landing page) ── */
-const FontImport = () => (
-  <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
-    :root {
-      --navy: #0D1B2A;
-      --navy-800: #152236;
-      --terra: #C4613A;
-      --terra-light: #E8957A;
-      --cream: #F8F5F1;
-      --cream-dark: #EDE8E1;
-      --stone: #8B8278;
-      --ink: #2C2C2C;
-    }
-    .login-ledger-bg {
-      background-image: repeating-linear-gradient(
-        180deg,
-        transparent, transparent 47px,
-        rgba(255,255,255,0.04) 47px, rgba(255,255,255,0.04) 48px
-      );
-    }
-    .login-dot-grid {
-      background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-    .form-input {
-      width: 100%;
-      padding: 0.75rem 1rem 0.75rem 2.75rem;
-      border-radius: 0.5rem;
-      border: 1.5px solid rgba(13,27,42,0.14);
-      background: #fff;
-      color: var(--ink);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.875rem;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .form-input:focus {
-      border-color: var(--navy);
-      box-shadow: 0 0 0 3px rgba(13,27,42,0.07);
-    }
-    .form-input:disabled { opacity: 0.6; }
-    .form-input::placeholder { color: var(--stone); }
-    button, a { outline: none; }
-    html { scroll-behavior: smooth; }
-  `}</style>
-);
 
 const Login = () => {
   const { login, error: authError } = useAuth();
@@ -91,355 +43,211 @@ const Login = () => {
   };
 
   const schoolName = tenant?.schoolName || 'EduCore';
+  const panelColor = tenant?.primaryColor || 'var(--color-ink)';
 
   return (
-    <div
-      className="min-h-screen flex antialiased"
-      style={{ fontFamily: 'DM Sans, -apple-system, BlinkMacSystemFont, sans-serif' }}
-    >
-      <FontImport />
+    <div className="min-h-screen flex antialiased bg-white">
 
       {/* ═══ LEFT PANEL — Branding ═══ */}
       <div
-        className="hidden lg:flex lg:w-[52%] xl:w-[55%] flex-col relative overflow-hidden login-ledger-bg"
-        style={{ background: tenant?.primaryColor || 'var(--navy)' }}
+        className="hidden lg:flex lg:w-[46%] xl:w-[48%] flex-col relative"
+        style={{ background: panelColor }}
       >
-        {/* Dot grid overlay */}
-        <div className="absolute inset-0 login-dot-grid pointer-events-none" />
-
-        {/* Subtle diagonal highlight */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%)',
-          }}
-        />
-
-        {/* Content */}
-        <div className="relative z-10 flex flex-col h-full p-12 xl:p-16">
-
-          {/* Logo / Brand */}
+        <div className="flex flex-col h-full px-12 xl:px-16 py-12">
+          {/* Brand */}
           <div className="flex items-center gap-3">
             {tenant?.logoUrl && !logoError ? (
               <>
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg"
-                  style={{ background: 'rgba(255,255,255,0.15)' }}
-                >
+                <div className="w-10 h-10 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center overflow-hidden">
                   <img
                     src={tenant.logoUrl}
                     alt={schoolName}
-                    className="w-8 h-8 rounded-lg object-cover"
+                    className="w-full h-full object-cover"
                     onError={() => setLogoError(true)}
                   />
                 </div>
-                <span
-                  className="font-semibold text-lg text-white leading-none"
-                  style={{ fontFamily: 'DM Sans, sans-serif' }}
-                >
+                <span className="font-semibold text-[15px] text-white leading-none tracking-tight">
                   {schoolName}
                 </span>
               </>
             ) : (
-              <img src={logo} alt="EduCore" className="h-9" style={{ filter: 'brightness(10)', opacity: 0.9 }} />
+              <img src={logo} alt="EduCore" className="h-8 brightness-[10] opacity-90" />
             )}
           </div>
 
           {/* Central content */}
           <div className="flex-1 flex flex-col justify-center max-w-md">
-
-            {/* Section label */}
-            <div className="flex items-center gap-3 mb-8">
-              <div className="h-px w-8 flex-shrink-0" style={{ background: 'var(--terra-light)' }} />
-              <span
-                className="text-xs font-semibold uppercase tracking-widest"
-                style={{ color: 'var(--terra-light)', fontFamily: 'DM Sans, sans-serif' }}
-              >
-                {tenant ? 'School Portal' : 'Platform Access'}
-              </span>
-            </div>
-
-            <h1
-              className="leading-[1.1] tracking-tight mb-5 text-white"
-              style={{
-                fontFamily: 'Instrument Serif, Georgia, serif',
-                fontSize: 'clamp(2.2rem, 3.5vw, 3.2rem)',
-              }}
-            >
+            <p className="eyebrow mb-5" style={{ color: 'var(--color-brand-light)' }}>
+              {tenant ? 'School portal' : 'Platform access'}
+            </p>
+            <h1 className="font-display text-white leading-[1.08] tracking-tight text-[clamp(2.4rem,3.6vw,3.4rem)] mb-5">
               Welcome back{tenant && (
-                <>.<br />
-                  <em className="not-italic" style={{ color: 'rgba(255,255,255,0.65)', fontSize: '70%' }}>
-                    {schoolName}
-                  </em>
+                <>
+                  .<br />
+                  <span className="text-white/60 text-[0.68em]">{schoolName}</span>
                 </>
               )}
             </h1>
-
-            <p
-              className="text-base leading-relaxed mb-10"
-              style={{ color: 'rgba(255,255,255,0.55)', fontFamily: 'DM Sans, sans-serif' }}
-            >
-              Access your personalized dashboard — manage students, attendance, fees, homework, and more from one place.
+            <p className="text-[15px] leading-relaxed text-white/55 mb-10 max-w-sm">
+              Access your dashboard — students, attendance, fees, homework and more, from one place.
             </p>
 
-            {/* Feature list */}
-            <div className="space-y-4">
+            <ul className="space-y-3.5">
               {[
                 'Student attendance & performance tracking',
                 'Online fee payments with instant receipts',
                 'Homework, exams & results management',
                 'Secure role-based access for all users',
               ].map((item) => (
-                <div key={item} className="flex items-center gap-3">
-                  <div
-                    className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0"
-                    style={{ background: 'rgba(196,97,58,0.3)' }}
-                  >
-                    <CheckCircle className="w-3 h-3" style={{ color: 'var(--terra-light)' }} />
-                  </div>
-                  <span
-                    className="text-sm"
-                    style={{ color: 'rgba(255,255,255,0.6)', fontFamily: 'DM Sans, sans-serif' }}
-                  >
-                    {item}
+                <li key={item} className="flex items-center gap-3">
+                  <span className="w-5 h-5 rounded-md bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
+                    <Check className="w-3 h-3 text-white/80" />
                   </span>
-                </div>
+                  <span className="text-sm text-white/65">{item}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          {/* Bottom security badge */}
-          <div
-            className="flex items-center gap-3 p-4 rounded-xl"
-            style={{
-              background: 'rgba(255,255,255,0.06)',
-              border: '1px solid rgba(255,255,255,0.1)',
-            }}
-          >
-            <div
-              className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
-              style={{ background: 'rgba(255,255,255,0.1)' }}
-            >
-              <Shield className="w-4 h-4 text-white" />
-            </div>
-            <div>
-              <p className="text-white font-semibold text-xs" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                Enterprise-Grade Security
-              </p>
-              <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.4)', fontFamily: 'DM Sans, sans-serif' }}>
-                JWT auth · HTTPS encrypted · Role-based access control
-              </p>
-            </div>
+          {/* Security note */}
+          <div className="flex items-center gap-3 pt-6 border-t border-white/10">
+            <ShieldCheck className="w-4.5 h-4.5 text-white/50 shrink-0" />
+            <p className="text-xs text-white/45 leading-relaxed">
+              <span className="text-white/75 font-medium">Enterprise-grade security.</span>{' '}
+              JWT authentication · HTTPS encrypted · Role-based access control
+            </p>
           </div>
         </div>
       </div>
 
       {/* ═══ RIGHT PANEL — Form ═══ */}
-      <div
-        className="flex-1 flex flex-col items-center justify-center px-6 py-12 relative overflow-hidden"
-        style={{ background: 'var(--cream)' }}
-      >
-        {/* Ledger-rule background motif */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: 'repeating-linear-gradient(180deg, transparent, transparent 47px, rgba(13,27,42,0.04) 47px, rgba(13,27,42,0.04) 48px)',
-          }}
-        />
-        {/* Dot grid */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: 'radial-gradient(circle, rgba(13,27,42,0.06) 1px, transparent 1px)',
-            backgroundSize: '32px 32px',
-            opacity: 0.4,
-          }}
-        />
-
-        <div className="w-full max-w-md relative z-10">
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 bg-white">
+        <div className="w-full max-w-[400px]">
 
           {/* Mobile logo */}
-          <div className="lg:hidden flex items-center gap-2.5 mb-10 justify-center">
+          <div className="lg:hidden flex items-center justify-center mb-10">
             <img src={logo} alt="EduCore" className="h-8" />
           </div>
 
-          {/* Back to home */}
-          <div className="mb-8">
-            <a
-              href="/"
-              className="inline-flex items-center gap-2 text-xs font-medium transition-colors"
-              style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--navy)'}
-              onMouseLeave={e => e.currentTarget.style.color = 'var(--stone)'}
-            >
-              ← Back to EduCore.app
-            </a>
-          </div>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-500 hover:text-slate-900 transition-colors mb-10"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" /> Back to EduCore.app
+          </Link>
 
-          {/* Heading */}
           <div className="mb-8">
-            <h2
-              className="tracking-tight mb-2"
-              style={{
-                fontFamily: 'Instrument Serif, Georgia, serif',
-                fontSize: 'clamp(1.8rem, 3vw, 2.4rem)',
-                color: 'var(--navy)',
-                lineHeight: 1.15,
-              }}
-            >
+            <h2 className="font-display text-[2rem] leading-tight tracking-tight text-ink mb-2">
               Sign in to your portal.
             </h2>
-            <p className="text-sm" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>
-              Accessing <strong style={{ color: 'var(--navy)', fontWeight: 600 }}>{schoolName}</strong>
+            <p className="text-sm text-slate-500">
+              Accessing <span className="font-semibold text-slate-800">{schoolName}</span>
             </p>
           </div>
 
-          {/* Demo credentials info */}
-          <div
-            className="mb-6 p-4 rounded-xl"
-            style={{
-              background: 'rgba(13,27,42,0.04)',
-              border: '1px solid rgba(13,27,42,0.1)',
-            }}
-          >
-            <p
-              className="font-semibold text-xs flex items-center gap-1.5 mb-2"
-              style={{ color: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}
-            >
-              <Info className="w-3.5 h-3.5" style={{ color: 'var(--terra)' }} />
-              Demo Credentials
+          {/* Demo credentials */}
+          <div className="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+            <p className="text-xs font-semibold text-slate-700 flex items-center gap-1.5 mb-2">
+              <Info className="w-3.5 h-3.5 text-brand" />
+              Demo credentials
             </p>
-            <ul className="space-y-1 text-xs" style={{ color: '#5C5650', fontFamily: 'DM Sans, sans-serif' }}>
-              <li><span className="font-semibold" style={{ color: 'var(--navy)' }}>Super Admin:</span> admin@educore.app / Password123</li>
-              <li><span className="font-semibold" style={{ color: 'var(--navy)' }}>School Admin:</span> admin@schoola.com / Password123</li>
-              <li><span className="font-semibold" style={{ color: 'var(--navy)' }}>Teacher:</span> teacher@schoolb.com / Password123</li>
+            <ul className="space-y-1 text-xs text-slate-500">
+              <li><span className="font-semibold text-slate-700">Super Admin:</span> admin@educore.app / Password123</li>
+              <li><span className="font-semibold text-slate-700">School Admin:</span> admin@schoola.com / Password123</li>
+              <li><span className="font-semibold text-slate-700">Teacher:</span> teacher@schoolb.com / Password123</li>
             </ul>
           </div>
 
           {/* Error alert */}
           {(error || authError) && (
-            <div
-              className="mb-5 p-4 rounded-xl flex items-start gap-3 text-sm"
-              style={{ background: '#fee2e2', border: '1px solid #fecaca', color: '#dc2626' }}
-            >
-              <span className="flex-shrink-0 mt-0.5">⚠</span>
-              <span style={{ fontFamily: 'DM Sans, sans-serif' }}>{error || authError}</span>
+            <div className="alert alert-error mb-5">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-px" />
+              <span>{error || authError}</span>
             </div>
           )}
 
-          {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-5">
-
             {/* Email */}
             <div>
-              <label
-                className="block text-xs font-semibold uppercase tracking-wider mb-2"
-                style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}
-              >
-                Email Address
-              </label>
+              <label htmlFor="login-email" className="label">Email address</label>
               <div className="relative">
-                <Mail
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
-                  style={{ color: 'var(--stone)' }}
-                />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                 <input
+                  id="login-email"
                   type="email"
                   placeholder="you@school.com"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   disabled={loading}
-                  className="form-input"
-                  style={{ paddingLeft: '2.75rem' }}
+                  className="input input-icon"
+                  autoComplete="email"
                 />
               </div>
             </div>
 
             {/* Password */}
             <div>
-              <div className="flex justify-between items-center mb-2">
-                <label
-                  className="block text-xs font-semibold uppercase tracking-wider"
-                  style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}
-                >
-                  Password
-                </label>
+              <div className="flex justify-between items-baseline">
+                <label htmlFor="login-password" className="label">Password</label>
                 <a
                   href="#"
                   onClick={e => e.preventDefault()}
-                  className="text-xs font-medium transition-colors"
-                  style={{ color: 'var(--terra)', fontFamily: 'DM Sans, sans-serif' }}
-                  onMouseEnter={e => e.currentTarget.style.color = '#B5542F'}
-                  onMouseLeave={e => e.currentTarget.style.color = 'var(--terra)'}
+                  className="text-xs font-medium text-brand hover:text-brand-hover transition-colors"
                 >
                   Forgot password?
                 </a>
               </div>
               <div className="relative">
-                <Lock
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none"
-                  style={{ color: 'var(--stone)' }}
-                />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                 <input
+                  id="login-password"
                   type={showPass ? 'text' : 'password'}
                   placeholder="••••••••"
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   disabled={loading}
-                  className="form-input"
-                  style={{ paddingLeft: '2.75rem', paddingRight: '2.75rem' }}
+                  className="input input-icon pr-11"
+                  autoComplete="current-password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPass(p => !p)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 transition-colors"
-                  style={{ color: 'var(--stone)' }}
-                  onMouseEnter={e => e.currentTarget.style.color = 'var(--navy)'}
-                  onMouseLeave={e => e.currentTarget.style.color = 'var(--stone)'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition-colors"
+                  aria-label={showPass ? 'Hide password' : 'Show password'}
                 >
                   {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
 
-            {/* Submit */}
+            {/* Submit — tenant brand colour */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 mt-1 rounded-lg font-semibold text-sm text-white flex items-center justify-center gap-2 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
-              style={{ background: 'var(--navy)', fontFamily: 'DM Sans, sans-serif' }}
-              onMouseEnter={e => { if (!loading) { e.currentTarget.style.background = '#152236'; e.currentTarget.style.transform = 'translateY(-1px)'; } }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'var(--navy)'; e.currentTarget.style.transform = 'translateY(0)'; }}
+              className="btn btn-lg w-full text-white"
+              style={{ background: panelColor }}
             >
               {loading ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Signing in...</span>
+                  Signing in…
                 </>
               ) : (
                 <>
-                  Sign In to Dashboard
+                  Sign in to dashboard
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
             </button>
           </form>
 
-          {/* Footer note */}
-          <div
-            className="mt-8 pt-6 text-center"
-            style={{ borderTop: '1px solid rgba(13,27,42,0.08)' }}
-          >
-            <p className="text-xs" style={{ color: 'var(--stone)', fontFamily: 'DM Sans, sans-serif' }}>
-              Protected by{' '}
-              <strong style={{ color: 'var(--navy)', fontWeight: 600 }}>EduCore Security</strong>
-              {' '}· All sessions are encrypted
-            </p>
-          </div>
+          <p className="mt-8 pt-6 border-t border-slate-100 text-center text-xs text-slate-400">
+            Protected by <span className="font-semibold text-slate-600">EduCore Security</span> · All sessions are encrypted
+          </p>
         </div>
       </div>
     </div>
   );
 };
-        
+
 export default Login;

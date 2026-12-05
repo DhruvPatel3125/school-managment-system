@@ -94,7 +94,7 @@ const StudentAttendance = ({ studentAttendance, studentDashData }) => {
                   className={`w-9 h-9 rounded-lg border flex flex-col items-center justify-center text-[10px] transition-transform hover:scale-105 ${statusClasses}`}
                   title={`${log.status.toUpperCase()} on ${dt.toLocaleDateString()}`}
                 >
-                  <span className="text-[7px] opacity-60 leading-none">{monthText}</span>
+                  <span className="text-[9px] opacity-60 leading-none">{monthText}</span>
                   <span className="text-xs font-bold leading-none mt-0.5">{dayNum}</span>
                 </div>
               );

@@ -22,8 +22,8 @@ const FEATURE_LABELS = {
   phone_support: 'Phone Support'
 };
 
-const inputCls = 'w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-[#0D1B2A] focus:outline-none focus:border-[#C4613A] bg-white';
-const labelCls = 'block text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-1.5';
+const inputCls = 'input';
+const labelCls = 'label';
 
 /**
  * AdminSettings — School Settings page for the School Admin portal.
@@ -128,7 +128,7 @@ const AdminSettings = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-8 h-8 border-4 border-stone-200 border-t-[#C4613A] rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-slate-200 border-t-primary rounded-full animate-spin" />
       </div>
     );
   }
@@ -137,25 +137,25 @@ const AdminSettings = () => {
     <div className="admin-portal-root space-y-6 pb-12">
 
       {/* ── Header ── */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 card card-pad">
         <div>
-          <h2 className="text-xl font-extrabold text-[#0D1B2A] tracking-tight flex items-center gap-2">
-            <Settings className="w-5 h-5 text-[#C4613A]" />
+          <h2 className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
+            <Settings className="w-5 h-5 text-primary" />
             School Settings
           </h2>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="page-sub">
             Manage your school profile, contact details, branding and academic year.
           </p>
         </div>
         {meta && (
           <div className="flex items-center gap-2 shrink-0">
-            <span className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-bold text-[#0D1B2A] font-mono">
+            <span className="badge badge-slate tnum">
               {meta.subdomain}
             </span>
-            <span className="px-2.5 py-1 rounded-lg bg-[#C4613A]/10 border border-[#C4613A]/20 text-[11px] font-extrabold uppercase text-[#C4613A]">
+            <span className="badge badge-primary uppercase">
               {meta.plan} plan
             </span>
-            <span className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase border ${meta.status === 'active' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' : 'bg-red-500/10 text-red-500 border-red-500/20'}`}>
+            <span className={`badge uppercase ${meta.status === 'active' ? 'badge-green' : 'badge-red'}`}>
               {meta.status}
             </span>
           </div>
@@ -163,12 +163,12 @@ const AdminSettings = () => {
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs font-semibold flex items-center gap-2">
+        <div className="alert alert-error">
           <AlertTriangle className="w-4 h-4 shrink-0" /> {error}
         </div>
       )}
       {success && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-center gap-2">
+        <div className="alert alert-success">
           <CheckCircle2 className="w-4 h-4 shrink-0" /> {success}
         </div>
       )}
@@ -178,10 +178,10 @@ const AdminSettings = () => {
 
           {/* ── Left (2/3): Profile & Contact ── */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-5">
+            <div className="card card-pad space-y-5">
               <div className="border-b border-slate-100 pb-3">
-                <h3 className="text-sm font-extrabold text-[#0D1B2A] flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-[#C4613A]" /> School Profile
+                <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                  <Building2 className="w-4 h-4 text-primary" /> School Profile
                 </h3>
               </div>
 
@@ -192,12 +192,12 @@ const AdminSettings = () => {
 
               <div>
                 <label className={labelCls}>School Address</label>
-                <textarea className={inputCls} rows={3} value={form.address} onChange={set('address')} placeholder="Street, City, State, PIN" />
+                <textarea className="textarea" rows={3} value={form.address} onChange={set('address')} placeholder="Street, City, State, PIN" />
               </div>
 
               <div className="border-b border-slate-100 pb-3 pt-1">
-                <h3 className="text-sm font-extrabold text-[#0D1B2A] flex items-center gap-2">
-                  <Contact className="w-4 h-4 text-[#C4613A]" /> Contact Information
+                <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                  <Contact className="w-4 h-4 text-primary" /> Contact Information
                 </h3>
               </div>
 
@@ -217,15 +217,15 @@ const AdminSettings = () => {
               </div>
 
               <div className="border-b border-slate-100 pb-3 pt-1">
-                <h3 className="text-sm font-extrabold text-[#0D1B2A] flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-[#C4613A]" /> Academic Year
+                <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                  <GraduationCap className="w-4 h-4 text-primary" /> Academic Year
                 </h3>
               </div>
 
               <div className="sm:w-1/2">
                 <label className={labelCls}>Current Academic Year</label>
                 <input className={inputCls} value={form.academicYear} onChange={set('academicYear')} placeholder="e.g. 2026-27" />
-                <p className="text-[10px] text-slate-400 font-medium mt-1.5">
+                <p className="field-hint">
                   Shown across dashboards and reports as the active session label.
                 </p>
               </div>
@@ -234,10 +234,10 @@ const AdminSettings = () => {
 
           {/* ── Right (1/3): Branding + Plan ── */}
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-5">
+            <div className="card card-pad space-y-5">
               <div className="border-b border-slate-100 pb-3">
-                <h3 className="text-sm font-extrabold text-[#0D1B2A] flex items-center gap-2">
-                  <Palette className="w-4 h-4 text-[#C4613A]" /> Branding
+                <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                  <Palette className="w-4 h-4 text-primary" /> Branding
                 </h3>
               </div>
 
@@ -250,7 +250,7 @@ const AdminSettings = () => {
                       : <Building2 className="w-5 h-5 text-slate-300" />
                     }
                   </div>
-                  <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0D1B2A] hover:bg-[#16283d] active:scale-95 text-white font-bold text-xs transition-all cursor-pointer">
+                  <label className="btn btn-ink btn-sm cursor-pointer">
                     {uploading
                       ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Uploading…</>
                       : <><Upload className="w-3.5 h-3.5" /> Change Logo</>
@@ -282,7 +282,7 @@ const AdminSettings = () => {
                   {form.schoolName || 'Your School'}
                 </div>
                 <div className="px-4 py-2.5 bg-white flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-extrabold text-white" style={{ background: form.secondaryColor }}>Accent</span>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold text-white" style={{ background: form.secondaryColor }}>Accent</span>
                   <span className="text-[10px] font-semibold text-slate-400">Live branding preview</span>
                 </div>
               </div>
@@ -290,22 +290,22 @@ const AdminSettings = () => {
 
             {/* Plan & modules (read-only — Super Admin controlled) */}
             {meta && (
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+              <div className="card card-pad space-y-4">
                 <div className="border-b border-slate-100 pb-3">
-                  <h3 className="text-sm font-extrabold text-[#0D1B2A] flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-[#C4613A]" /> Plan & Modules
+                  <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-primary" /> Plan & Modules
                   </h3>
                 </div>
                 <div className="space-y-3 text-xs font-semibold">
                   <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
                     <span className="text-slate-600">Student Cap</span>
-                    <span className="font-bold text-[#0D1B2A] font-mono text-sm">{meta.maxStudents} students</span>
+                    <span className="font-bold text-slate-900 font-mono text-sm">{meta.maxStudents} students</span>
                   </div>
                   <div>
                     <p className="text-slate-500 mb-2">Enabled modules</p>
                     <div className="flex flex-wrap gap-1.5">
                       {(meta.features || []).map(f => (
-                        <span key={f} className="px-2 py-1 rounded-lg bg-[#C4613A]/10 text-[#C4613A] border border-[#C4613A]/20 text-[10px] font-extrabold">
+                        <span key={f} className="badge badge-primary">
                           {FEATURE_LABELS[f] || f}
                         </span>
                       ))}
@@ -313,7 +313,7 @@ const AdminSettings = () => {
                         <span className="text-slate-400">No modules enabled</span>
                       )}
                     </div>
-                    <p className="text-[10px] text-slate-400 font-medium mt-2.5">
+                    <p className="field-hint">
                       {meta.enabledFeatures
                         ? 'Module set customised by EduCore for your school.'
                         : 'Modules follow your subscription plan defaults. Contact EduCore to change them.'}
@@ -330,7 +330,7 @@ const AdminSettings = () => {
           <button
             type="submit"
             disabled={saving || uploading}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#C4613A] hover:bg-[#b0532e] active:scale-95 text-white font-bold text-xs shadow-md transition-all disabled:opacity-60"
+            className="btn btn-primary btn-lg"
           >
             {saving
               ? <><Loader2 className="w-4 h-4 animate-spin" /> Saving…</>

@@ -23,7 +23,7 @@ const OnboardModal = ({ onClose, onSuccess }) => {
   const [schoolName, setSchoolName] = useState('');
   const [subdomain, setSubdomain] = useState('');
   const [logoUrl, setLogoUrl]     = useState('');
-  const [primaryColor, setPrimary]   = useState('#2563EB');
+  const [primaryColor, setPrimary]   = useState('#0D1B2A');
   const [secondaryColor, setSecondary] = useState('#16A34A');
   const [plan, setPlan]           = useState('starter');
   const [maxStudents, setMax]     = useState(200);

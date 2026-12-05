@@ -216,26 +216,26 @@ const Students = () => {
       `}</style>
 
       {/* Header Panel */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-[#C4613A]/10 text-[#C4613A] border border-[#C4613A]/20">
+            <div className="p-2 rounded-xl bg-primary/10 text-primary border border-primary/20">
               <GraduationCap className="w-5 h-5" />
             </div>
-            <h1 className="text-xl font-extrabold text-[#0D1B2A] tracking-tight">Student Directory (SIS)</h1>
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight">Student Directory (SIS)</h1>
           </div>
           <p className="text-xs text-slate-500">Manage student admissions, view class rosters, and generate student identity cards for {tenant?.schoolName || 'EduCore School'}.</p>
         </div>
         <button
           onClick={openAdmissionModal}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#C4613A] hover:bg-[#b0532e] active:scale-95 text-white font-bold text-xs shadow-md transition-all shrink-0"
+          className="btn btn-primary shrink-0"
         >
           <UserPlus className="w-4 h-4" /> <span>+ New Admission</span>
         </button>
       </div>
 
       {/* Search and Filters */}
-      <div className="flex flex-col sm:flex-row gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+      <div className="flex flex-col sm:flex-row gap-3 bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm">
         <div className="flex-1 relative">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
@@ -243,7 +243,7 @@ const Students = () => {
             placeholder="Search by student name or Admission No..."
             value={searchTerm}
             onChange={(e) => { setSearchTerm(e.target.value); setPage(1); }}
-            className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+            className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all"
           />
         </div>
         
@@ -251,7 +251,7 @@ const Students = () => {
           <select
             value={selectedClassFilter}
             onChange={(e) => { setSelectedClassFilter(e.target.value); setPage(1); }}
-            className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+            className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all"
           >
             <option value="">All Classes</option>
             {classes.map((cls) => (
@@ -599,7 +599,7 @@ const Students = () => {
                   )}
                   <div className="text-left min-w-0">
                     <h4 className="text-[11px] font-bold uppercase truncate leading-none">{tenant?.schoolName || 'EduCore School'}</h4>
-                    <span className="text-[8px] text-white/80 font-bold uppercase tracking-wider block mt-1">Identity Card</span>
+                    <span className="text-[10px] text-white/80 font-bold uppercase tracking-wider block mt-1">Identity Card</span>
                   </div>
                 </div>
               </div>
@@ -647,7 +647,7 @@ const Students = () => {
               </div>
 
               {/* Valid Footer */}
-              <div className="h-9 bg-slate-950 w-full flex items-center justify-between px-4 text-[8px] text-slate-400 font-semibold uppercase">
+              <div className="h-9 bg-slate-950 w-full flex items-center justify-between px-4 text-[10px] text-slate-400 font-semibold uppercase">
                 <span>Valid: 2026-27</span>
                 <span className="text-emerald-400">● Active</span>
               </div>

@@ -45,309 +45,244 @@ const AdminOverview = () => {
 
   const kpiCards = [
     {
-      title: 'Total Enrolled Students',
+      title: 'Total enrolled students',
       value: dashboardData.totalStudents || 0,
       subText: 'Active student roster',
       icon: Users,
-      color: '#C4613A',
-      bgColor: 'bg-[#C4613A]/10'
+      chip: 'bg-primary/10 text-primary'
     },
     {
-      title: 'Active Faculty & Staff',
+      title: 'Active faculty & staff',
       value: dashboardData.activeTeachers || 0,
       subText: 'Teaching staff members',
       icon: GraduationCap,
-      color: '#0D1B2A',
-      bgColor: 'bg-[#0D1B2A]/10'
+      chip: 'bg-slate-900/[0.06] text-slate-700'
     },
     {
-      title: 'Today\'s Attendance',
+      title: "Today's attendance",
       value: `${dashboardData.attendancePercentage || '0.0'}%`,
       subText: 'Daily attendance rate',
       icon: Activity,
-      color: '#10B981',
-      bgColor: 'bg-emerald-500/10'
+      chip: 'bg-emerald-500/10 text-emerald-600'
     },
     {
-      title: 'Monthly Fee Collection',
+      title: 'Monthly fee collection',
       value: dashboardData.feesCollected || '₹0',
-      subText: 'MTD revenue collected',
+      subText: 'Collected this month to date',
       icon: CreditCard,
-      color: '#D97706',
-      bgColor: 'bg-amber-500/10'
+      chip: 'bg-amber-500/10 text-amber-600'
     }
   ];
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-8 h-8 border-4 border-stone-200 border-t-[#C4613A] rounded-full animate-spin" />
+      <div className="space-y-5" aria-busy="true">
+        <div className="skeleton h-24" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[0, 1, 2, 3].map(i => <div key={i} className="skeleton h-28" />)}
+        </div>
+        <div className="skeleton h-64" />
       </div>
     );
   }
 
   return (
-    <div className="admin-portal-root space-y-6 pb-12">
+    <div className="admin-portal-root space-y-5 pb-12">
 
-      {/* ── Clean Executive Header ── */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold text-[#0D1B2A] tracking-tight">
-              Welcome back, {user?.name || 'School Administrator'} 👋
-            </h1>
-          </div>
-          <p className="text-xs text-slate-500 flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-[#C4613A]" />
-            {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-            <span>•</span>
-            <span className="font-semibold text-[#0D1B2A]">{tenant?.schoolName || 'EduCore ERP'}</span>
-            <span>•</span>
-            <span className="text-[#C4613A] font-semibold">Session {tenant?.academicYear || '2026-27'}</span>
+      {/* ── Page header ── */}
+      <div className="card card-pad flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="page-title">
+            Welcome back, {user?.name || 'School Administrator'}
+          </h1>
+          <p className="page-sub flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-slate-400" />
+              {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+            </span>
+            <span className="text-slate-300">·</span>
+            <span className="font-medium text-slate-700">{tenant?.schoolName || 'EduCore ERP'}</span>
+            <span className="text-slate-300">·</span>
+            <span className="text-primary font-medium">Session {tenant?.academicYear || '2026-27'}</span>
           </p>
         </div>
 
-        {/* Quick Action Header Buttons */}
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <Link
-            to="/students"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C4613A] hover:bg-[#b0532e] active:scale-95 text-white font-bold text-xs shadow-md transition-all"
-          >
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <Link to="/students" className="btn btn-primary">
             <UserPlus className="w-4 h-4" />
-            <span>+ New Admission</span>
+            New admission
           </Link>
-          <Link
-            to="/announcements"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-[#0D1B2A] font-bold text-xs transition-all border border-slate-200"
-          >
-            <Megaphone className="w-4 h-4 text-[#C4613A]" />
-            <span>Broadcast Notice</span>
+          <Link to="/announcements" className="btn btn-secondary">
+            <Megaphone className="w-4 h-4 text-slate-400" />
+            Broadcast notice
           </Link>
         </div>
       </div>
 
-      {/* ── Executive KPI Stat Cards Grid ── */}
+      {/* ── KPI stat cards ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {kpiCards.map((card) => {
           const Icon = card.icon;
           return (
-            <div key={card.title} className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md hover:border-slate-300 transition-all flex items-center justify-between">
-              <div className="space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
-                  {card.title}
-                </span>
-                <p className="text-2xl font-black text-[#0D1B2A] tracking-tight">
-                  {card.value}
-                </p>
-                <p className="text-[10px] font-medium text-slate-400">
-                  {card.subText}
-                </p>
+            <div key={card.title} className="card card-pad flex items-start justify-between gap-3">
+              <div>
+                <p className="stat-label">{card.title}</p>
+                <p className="stat-value mt-1.5">{card.value}</p>
+                <p className="stat-sub">{card.subText}</p>
               </div>
-              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${card.bgColor} shrink-0`}>
-                <Icon className="w-6 h-6" style={{ color: card.color }} />
+              <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${card.chip}`}>
+                <Icon className="w-5 h-5" />
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* ── Main Two-Column Dashboard Layout ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {/* ── Main two-column layout ── */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
 
-        {/* Left Column (2/3 width): Live Recent Admissions & Latest Announcements */}
-        <div className="lg:col-span-2 space-y-6">
+        {/* Left (2/3): admissions + announcements */}
+        <div className="lg:col-span-2 space-y-5">
 
-          {/* Live Recent Admissions Table */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+          {/* Recent admissions */}
+          <section className="card overflow-hidden">
+            <div className="card-header">
               <div>
-                <h2 className="text-base font-extrabold text-[#0D1B2A] flex items-center gap-2">
-                  <UserPlus className="w-4.5 h-4.5 text-[#C4613A]" />
-                  Recent Student Admissions
-                </h2>
-                <p className="text-xs text-slate-500">Newly enrolled students in your school database</p>
+                <h2 className="card-title">Recent student admissions</h2>
+                <p className="card-sub">Newly enrolled students in your school</p>
               </div>
-              <Link
-                to="/students"
-                className="text-xs font-bold text-[#C4613A] hover:underline flex items-center gap-1"
-              >
-                <span>View Full Roster</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+              <Link to="/students" className="text-[13px] font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0">
+                View full roster <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
             {dashboardData.recentStudents.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-400">
-                No recent student admissions recorded yet.
+              <div className="empty-state">
+                <p className="empty-state-title">No recent admissions</p>
+                <p className="text-[13px]">Newly enrolled students will appear here.</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-slate-400 font-bold uppercase tracking-wider text-[10px]">
+                <table className="data-table">
+                  <thead>
                     <tr>
-                      <th className="px-4 py-2.5 rounded-l-xl">Student Name</th>
-                      <th className="px-4 py-2.5">Admission No</th>
-                      <th className="px-4 py-2.5">Class & Sec</th>
-                      <th className="px-4 py-2.5">Guardian Contact</th>
+                      <th>Student name</th>
+                      <th>Admission no.</th>
+                      <th>Class & section</th>
+                      <th>Guardian contact</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 font-medium">
+                  <tbody>
                     {dashboardData.recentStudents.map((stud) => (
-                      <tr key={stud._id} className="hover:bg-slate-50/60 transition-colors">
-                        <td className="px-4 py-3 font-semibold text-[#0D1B2A] flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-lg bg-[#C4613A]/10 text-[#C4613A] font-bold flex items-center justify-center text-[10px] uppercase">
-                            {stud.name?.split(' ').map(n => n[0]).slice(0, 2).join('') || 'S'}
+                      <tr key={stud._id}>
+                        <td>
+                          <div className="flex items-center gap-2.5">
+                            <div className="avatar-initials w-7 h-7 text-[10px] rounded-lg">
+                              {stud.name?.split(' ').map(n => n[0]).slice(0, 2).join('') || 'S'}
+                            </div>
+                            <span className="font-semibold text-slate-900">{stud.name}</span>
                           </div>
-                          <span>{stud.name}</span>
                         </td>
-                        <td className="px-4 py-3 font-mono font-bold text-slate-700">{stud.admissionNo}</td>
-                        <td className="px-4 py-3">
-                          <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-800 font-bold border border-slate-200">
-                            {stud.classId?.name || 'Class'} - {stud.section}
-                          </span>
+                        <td className="tnum font-medium text-slate-600">{stud.admissionNo}</td>
+                        <td>
+                          <span className="badge badge-slate">{stud.classId?.name || 'Class'} – {stud.section}</span>
                         </td>
-                        <td className="px-4 py-3 text-slate-600">
-                          {stud.parentName} ({stud.parentPhone})
-                        </td>
+                        <td className="text-slate-500">{stud.parentName} ({stud.parentPhone})</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             )}
-          </div>
+          </section>
 
-          {/* Latest Announcements Stream */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+          {/* Latest announcements */}
+          <section className="card overflow-hidden">
+            <div className="card-header">
               <div>
-                <h2 className="text-base font-extrabold text-[#0D1B2A] flex items-center gap-2">
-                  <Megaphone className="w-4.5 h-4.5 text-[#C4613A]" />
-                  Latest School Broadcasts
-                </h2>
-                <p className="text-xs text-slate-500">Recent notices published across campus</p>
+                <h2 className="card-title">Latest school broadcasts</h2>
+                <p className="card-sub">Recent notices published across campus</p>
               </div>
-              <Link
-                to="/announcements"
-                className="text-xs font-bold text-[#C4613A] hover:underline flex items-center gap-1"
-              >
-                <span>View All Broadcasts</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+              <Link to="/announcements" className="text-[13px] font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0">
+                View all <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
             {dashboardData.recentAnnouncements.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-400">
-                No active announcements published.
+              <div className="empty-state">
+                <p className="empty-state-title">No announcements yet</p>
+                <p className="text-[13px]">Published notices will appear here.</p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-5">
                 {dashboardData.recentAnnouncements.map((ann) => (
-                  <div key={ann._id} className="p-4 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-white hover:shadow-sm transition-all space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-[#C4613A]/10 text-[#C4613A] border border-[#C4613A]/20">
-                        {ann.tag || 'NOTICE'}
-                      </span>
-                      <span className="text-[10px] text-slate-400 font-medium">
+                  <article key={ann._id} className="p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white transition-colors">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="badge badge-primary uppercase">{ann.tag || 'Notice'}</span>
+                      <span className="text-[11px] text-slate-400 font-medium">
                         {new Date(ann.created_at || ann.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                       </span>
                     </div>
-                    <h3 className="text-xs font-bold text-[#0D1B2A] line-clamp-1">{ann.title}</h3>
-                    <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">{ann.description}</p>
-                  </div>
+                    <h3 className="text-[13px] font-semibold text-slate-900 line-clamp-1">{ann.title}</h3>
+                    <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed mt-1">{ann.description}</p>
+                  </article>
                 ))}
               </div>
             )}
-          </div>
-
+          </section>
         </div>
 
-        {/* Right Column (1/3 width): School Summary & Quick Navigation Shortcuts */}
-        <div className="space-y-6">
+        {/* Right (1/3): summary + shortcuts */}
+        <div className="space-y-5">
 
-          {/* School Overview Summary Card */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="text-sm font-extrabold text-[#0D1B2A] flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-[#C4613A]" />
-                School Summary Overview
-              </h3>
-            </div>
-
-            <div className="space-y-3 text-xs font-semibold">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <span className="text-slate-600">Configured Grade Levels</span>
-                <span className="font-bold text-[#0D1B2A] font-mono text-sm">{dashboardData.totalClasses || 0} Grades</span>
+          <section className="card card-pad">
+            <h3 className="card-title flex items-center gap-2 mb-4">
+              <BookOpen className="w-4 h-4 text-primary" />
+              School summary
+            </h3>
+            <dl className="space-y-2.5 text-[13px]">
+              <div className="flex items-center justify-between px-3.5 py-3 rounded-lg bg-slate-50 border border-slate-100">
+                <dt className="text-slate-500 font-medium">Configured grade levels</dt>
+                <dd className="font-semibold text-slate-900 tnum">{dashboardData.totalClasses || 0} grades</dd>
               </div>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <span className="text-slate-600">Total Enrolled Students</span>
-                <span className="font-bold text-[#C4613A] font-mono text-sm">{dashboardData.totalStudents || 0} Students</span>
+              <div className="flex items-center justify-between px-3.5 py-3 rounded-lg bg-slate-50 border border-slate-100">
+                <dt className="text-slate-500 font-medium">Enrolled students</dt>
+                <dd className="font-semibold text-slate-900 tnum">{dashboardData.totalStudents || 0}</dd>
               </div>
-              <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-                <span className="text-slate-600">Active Faculty Members</span>
-                <span className="font-bold text-emerald-700 font-mono text-sm">{dashboardData.activeTeachers || 0} Teachers</span>
+              <div className="flex items-center justify-between px-3.5 py-3 rounded-lg bg-slate-50 border border-slate-100">
+                <dt className="text-slate-500 font-medium">Active faculty members</dt>
+                <dd className="font-semibold text-slate-900 tnum">{dashboardData.activeTeachers || 0}</dd>
               </div>
-            </div>
-          </div>
+            </dl>
+          </section>
 
-          {/* Quick Navigation Shortcuts */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
-            <div className="border-b border-slate-100 pb-3">
-              <h3 className="text-sm font-extrabold text-[#0D1B2A]">Primary Operations</h3>
-              <p className="text-xs text-slate-400 mt-0.5">Quick access to admin sections</p>
-            </div>
-
+          <section className="card card-pad">
+            <h3 className="card-title mb-1">Primary operations</h3>
+            <p className="card-sub mb-4">Quick access to admin sections</p>
             <div className="space-y-2">
-              <Link
-                to="/students"
-                className="flex items-center justify-between p-3 rounded-xl border border-slate-200/80 hover:border-[#C4613A]/40 hover:bg-slate-50/80 transition-all text-xs font-bold text-[#0D1B2A] group"
-              >
-                <div className="flex items-center gap-2.5">
-                  <UserPlus className="w-4 h-4 text-[#C4613A]" />
-                  <span>Student Directory (SIS)</span>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#C4613A] transition-colors" />
-              </Link>
-
-              <Link
-                to="/staff"
-                className="flex items-center justify-between p-3 rounded-xl border border-slate-200/80 hover:border-[#C4613A]/40 hover:bg-slate-50/80 transition-all text-xs font-bold text-[#0D1B2A] group"
-              >
-                <div className="flex items-center gap-2.5">
-                  <GraduationCap className="w-4 h-4 text-[#0D1B2A]" />
-                  <span>Staff & Educator Directory</span>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#C4613A] transition-colors" />
-              </Link>
-
-              <Link
-                to="/classes"
-                className="flex items-center justify-between p-3 rounded-xl border border-slate-200/80 hover:border-[#C4613A]/40 hover:bg-slate-50/80 transition-all text-xs font-bold text-[#0D1B2A] group"
-              >
-                <div className="flex items-center gap-2.5">
-                  <BookOpen className="w-4 h-4 text-amber-600" />
-                  <span>Academic Setup & Classes</span>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#C4613A] transition-colors" />
-              </Link>
-
-              <Link
-                to="/announcements"
-                className="flex items-center justify-between p-3 rounded-xl border border-slate-200/80 hover:border-[#C4613A]/40 hover:bg-slate-50/80 transition-all text-xs font-bold text-[#0D1B2A] group"
-              >
-                <div className="flex items-center gap-2.5">
-                  <Megaphone className="w-4 h-4 text-emerald-600" />
-                  <span>Broadcast Notice Board</span>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#C4613A] transition-colors" />
-              </Link>
+              {[
+                { to: '/students', icon: UserPlus, label: 'Student directory (SIS)' },
+                { to: '/staff', icon: GraduationCap, label: 'Staff & educator directory' },
+                { to: '/classes', icon: BookOpen, label: 'Academic setup & classes' },
+                { to: '/announcements', icon: Megaphone, label: 'Broadcast notice board' },
+              ].map(({ to, icon: Icon, label }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  className="group flex items-center justify-between px-3.5 py-3 rounded-lg border border-slate-200 hover:border-primary/40 hover:bg-slate-50/70 transition-colors text-[13px] font-medium text-slate-800"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Icon className="w-4 h-4 text-primary" />
+                    {label}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-primary transition-colors" />
+                </Link>
+              ))}
             </div>
-          </div>
+          </section>
 
         </div>
-
       </div>
-
     </div>
   );
 };

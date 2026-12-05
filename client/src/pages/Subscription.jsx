@@ -131,13 +131,13 @@ const Subscription = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <div className="p-2 rounded-xl bg-amber-50 text-amber-600 border border-amber-100">
               <Zap className="w-5 h-5" />
             </div>
-            <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">Subscription & Billing Management</h1>
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight">Subscription & Billing Management</h1>
           </div>
           <p className="text-xs text-slate-500">Manage your school's subscription plan tier, seat capacity limits, and billing details for {tenant?.schoolName || 'EduCore School'}.</p>
         </div>
@@ -163,12 +163,12 @@ const Subscription = () => {
 
       <div className="grid grid-cols-1 gap-6">
         {/* Usage Card */}
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm">
+        <div className="bg-white rounded-xl border border-slate-200/80 p-6 shadow-sm">
           <div className="flex flex-col md:flex-row justify-between md:items-center gap-6">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Current Active Plan</span>
-                <span className="inline-flex px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider text-[#C4613A] bg-[#C4613A]/10 border border-[#C4613A]/20">
+                <span className="badge badge-primary uppercase">
                   {currentPlan} Tier
                 </span>
               </div>
@@ -204,19 +204,19 @@ const Subscription = () => {
             return (
               <div 
                 key={p.id} 
-                className={`bg-white rounded-2xl border p-6 flex flex-col justify-between shadow-sm relative transition-all ${
-                  isCurrent ? 'border-indigo-500 ring-2 ring-indigo-500/10 shadow-md' : 'border-slate-200/80 hover:border-slate-300'
+                className={`bg-white rounded-xl border p-6 flex flex-col justify-between shadow-sm relative transition-all ${
+                  isCurrent ? 'border-primary ring-2 ring-primary/10 shadow-card' : 'border-slate-200/80 hover:border-slate-300'
                 }`}
               >
                 {isCurrent && (
-                  <span className="absolute top-4 right-4 text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                  <span className="absolute top-4 right-4 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full uppercase tracking-wider">
                     Current Active Tier
                   </span>
                 )}
                 
                 <div className="mb-4">
-                  <h3 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider">{p.name}</h3>
-                  <div className="mt-2 text-3xl font-black text-slate-900 tracking-tight">{p.price}</div>
+                  <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">{p.name}</h3>
+                  <div className="mt-2 text-3xl font-bold text-slate-900 tracking-tight">{p.price}</div>
                   <p className="text-xs text-slate-500 mt-2 font-medium leading-relaxed">{p.desc}</p>
                 </div>
                 
@@ -263,7 +263,7 @@ const Subscription = () => {
                   <button 
                     onClick={() => handleUpgrade(p.id)}
                     disabled={upgradeLoading}
-                    className="w-full py-2.5 bg-[#C4613A] hover:bg-[#b0532e] active:scale-95 text-white text-xs font-bold rounded-xl shadow-md disabled:opacity-50 transition-all flex items-center justify-center gap-2 uppercase tracking-wider"
+                    className="btn btn-primary w-full"
                   >
                     {upgradeLoading ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

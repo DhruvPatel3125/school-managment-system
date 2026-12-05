@@ -21,11 +21,11 @@ const StudentDocuments = () => {
           <div key={doc.id} className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 hover:border-slate-300 transition-colors flex items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 min-w-0">
               <div className="w-10 h-10 rounded-lg bg-slate-200/60 border border-slate-300 text-slate-500 flex items-center justify-center shrink-0">
-                <FileText className="w-5 h-5 text-slate-550" />
+                <FileText className="w-5 h-5 text-slate-500" />
               </div>
               <div className="min-w-0 text-left">
                 <h4 className="text-xs font-bold text-slate-800 truncate">{doc.name}</h4>
-                <p className="text-[10px] text-slate-450 mt-1 font-semibold uppercase tracking-wider">
+                <p className="text-[10px] text-slate-400 mt-1 font-semibold uppercase tracking-wider">
                   {doc.category} • {doc.size} • {new Date(doc.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                 </p>
               </div>

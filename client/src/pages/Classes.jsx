@@ -108,13 +108,13 @@ const Classes = () => {
     <div className="space-y-6 animate-fade-in pb-12">
 
       {/* ── Page Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <div className="p-2 rounded-xl bg-amber-50 text-amber-600 border border-amber-100">
               <BookOpen className="w-5 h-5" />
             </div>
-            <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight">
               Academic Setup & Classes
             </h1>
           </div>
@@ -125,7 +125,7 @@ const Classes = () => {
 
         <button
           onClick={openAddModal}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#C4613A] hover:bg-[#b0532e] active:scale-95 text-white font-bold text-xs shadow-md transition-all shrink-0"
+          className="btn btn-primary shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>+ Add Grade / Class</span>
@@ -134,30 +134,30 @@ const Classes = () => {
 
       {/* ── Summary Metrics Bar ── */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Configured Grades</p>
-            <p className="text-2xl font-black text-slate-900 mt-1">{classes.length}</p>
+            <p className="text-2xl font-bold text-slate-900 mt-1">{classes.length}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[#C4613A]/10 text-[#C4613A] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
             <BookOpen className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Active Sections</p>
-            <p className="text-2xl font-black text-slate-900 mt-1">{totalSections}</p>
+            <p className="text-2xl font-bold text-slate-900 mt-1">{totalSections}</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
             <CheckCircle2 className="w-5 h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Enrolled Roster Capacity</p>
-            <p className="text-2xl font-black text-slate-900 mt-1">1,200 Max</p>
+            <p className="text-2xl font-bold text-slate-900 mt-1">1,200 Max</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center">
             <Users className="w-5 h-5" />
@@ -168,10 +168,10 @@ const Classes = () => {
       {/* ── Content Grid / List ── */}
       {loading ? (
         <div className="flex items-center justify-center min-h-[300px]">
-          <div className="w-8 h-8 border-4 border-slate-200 border-t-indigo-600 rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-slate-200 border-t-primary rounded-full animate-spin" />
         </div>
       ) : classes.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center space-y-3">
+        <div className="bg-white rounded-xl border border-slate-200/80 p-12 text-center space-y-3">
           <BookOpen className="w-10 h-10 text-slate-300 mx-auto" />
           <h3 className="text-sm font-bold text-slate-800">No Classes Configured Yet</h3>
           <p className="text-xs text-slate-400 max-w-sm mx-auto">
@@ -183,17 +183,17 @@ const Classes = () => {
           {classes.map((cls) => (
             <div
               key={cls._id}
-              className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
+              className="bg-white rounded-xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
             >
               <div className="space-y-4">
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 font-extrabold flex items-center justify-center text-sm border border-indigo-100">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary font-bold flex items-center justify-center text-sm border border-primary/15">
                       {cls.name.substring(0, 3)}
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                      <h3 className="text-base font-bold text-slate-900 group-hover:text-primary transition-colors">
                         {cls.name}
                       </h3>
                       <p className="text-[11px] text-slate-400 font-medium">
@@ -205,7 +205,7 @@ const Classes = () => {
                   <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                     <button
                       onClick={() => openEditModal(cls)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-primary hover:bg-primary/10 transition-colors"
                       title="Edit Class"
                     >
                       <Edit2 className="w-4 h-4" />
@@ -242,7 +242,7 @@ const Classes = () => {
               {/* Footer */}
               <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
                 <span>Curriculum Sync Active</span>
-                <span className="text-indigo-600 font-bold">Standard Syllabus</span>
+                <span className="text-primary font-bold">Standard Syllabus</span>
               </div>
             </div>
           ))}
@@ -252,10 +252,10 @@ const Classes = () => {
       {/* ── Add/Edit Modal Drawer Overlay ── */}
       {showModal && (
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 animate-fade-in space-y-5">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-modal border border-slate-100 animate-fade-in space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="font-extrabold text-base text-slate-900 flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-indigo-600" />
+              <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-primary" />
                 {editingClass ? 'Edit Grade / Class' : 'Add New Grade / Class'}
               </h3>
               <button
@@ -283,7 +283,7 @@ const Classes = () => {
                   placeholder="e.g. Class 10"
                   value={className}
                   onChange={(e) => setClassName(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all"
                 />
               </div>
 
@@ -297,7 +297,7 @@ const Classes = () => {
                   placeholder="e.g. A, B, C"
                   value={sectionsInput}
                   onChange={(e) => setSectionsInput(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all"
                 />
                 <p className="text-[10px] text-slate-400 mt-1">Separate multiple sections with commas (e.g. A, B, C)</p>
               </div>
@@ -312,7 +312,7 @@ const Classes = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-xs shadow-md transition-all"
+                  className="btn btn-primary"
                 >
                   {editingClass ? 'Update Class' : 'Create Class'}
                 </button>

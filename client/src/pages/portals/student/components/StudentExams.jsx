@@ -41,7 +41,7 @@ const StudentExams = () => {
                   <tr key={ex.id} className="hover:bg-slate-50 transition-colors">
                     <td className="px-5 py-3.5 space-y-0.5">
                       <strong className="text-slate-800 font-bold block text-xs">{ex.subject}</strong>
-                      <span className="text-[9px] text-slate-450 block font-mono">{ex.code}</span>
+                      <span className="text-[9px] text-slate-400 block font-mono">{ex.code}</span>
                     </td>
                     <td className="px-5 py-3.5 space-y-0.5">
                       <span className="text-slate-700 block font-semibold">{new Date(ex.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
@@ -49,7 +49,7 @@ const StudentExams = () => {
                     </td>
                     <td className="px-5 py-3.5 text-center font-medium text-slate-600">
                       <span className="block text-xs">{ex.room}</span>
-                      <span className="text-[8px] text-slate-400 block uppercase font-bold">{ex.invigilator}</span>
+                      <span className="text-[10px] text-slate-400 block uppercase font-bold">{ex.invigilator}</span>
                     </td>
                     <td className="px-5 py-3.5 text-center text-xs font-bold text-slate-850">{ex.maxMarks}</td>
                   </tr>
@@ -64,7 +64,7 @@ const StudentExams = () => {
           {/* Boarding Pass Seat Ticket */}
           <div className="bg-[#FAF9F6] border border-slate-200 rounded-xl overflow-hidden relative shadow-sm">
             <div className="p-4 text-center border-b border-dashed border-slate-300 relative">
-              <span className="px-2 py-0.5 rounded bg-slate-200/60 text-slate-600 text-[8px] font-bold uppercase tracking-wider block w-fit mx-auto mb-2 border border-slate-300">Official Pass</span>
+              <span className="px-2 py-0.5 rounded bg-slate-200/60 text-slate-600 text-[10px] font-bold uppercase tracking-wider block w-fit mx-auto mb-2 border border-slate-300">Official Pass</span>
               <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Academic Seat Ticket</h4>
               
               {/* Ticket Cutouts */}

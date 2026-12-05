@@ -29,7 +29,7 @@ const StudentAnnouncements = ({ studentAssignments }) => {
       case 'HOLIDAY': return 'text-rose-700 bg-rose-50 border-rose-200';
       case 'EXAM': return 'text-amber-700 bg-amber-50 border-amber-200';
       case 'EVENT': return 'text-emerald-700 bg-emerald-50 border-emerald-200';
-      case 'FEES': return 'text-blue-700 bg-blue-50 border-blue-200';
+      case 'FEES': return 'text-ink bg-ink/5 border-ink/15';
       default: return 'text-slate-600 bg-slate-50 border-slate-205'; // NOTICE, ACADEMIC
     }
   };
@@ -85,10 +85,10 @@ const StudentAnnouncements = ({ studentAssignments }) => {
           mixedList.map((ann) => (
             <div key={ann.id} className="bg-slate-50 p-4.5 rounded-lg border border-slate-200 hover:border-slate-300 transition-colors space-y-2.5 relative overflow-hidden group">
               <div className="flex justify-between items-center gap-4">
-                <span className={`px-2 py-0.5 rounded text-[8px] font-bold border uppercase tracking-wider ${getTagColor(ann.tag)}`}>
+                <span className={`px-2 py-0.5 rounded text-[10px] font-bold border uppercase tracking-wider ${getTagColor(ann.tag)}`}>
                   {ann.tag}
                 </span>
-                <span className="text-[10px] text-slate-450 font-semibold flex items-center gap-1.5 font-mono">
+                <span className="text-[10px] text-slate-400 font-semibold flex items-center gap-1.5 font-mono">
                   <Calendar className="w-3.5 h-3.5 text-slate-400" /> {ann.time}
                 </span>
               </div>

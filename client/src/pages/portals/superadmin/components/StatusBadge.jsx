@@ -10,7 +10,7 @@ const StatusBadge = ({ status }) => {
     suspended: { cls: 'badge-red',   dot: '#DC2626', label: 'Suspended' },
     trial:     { cls: 'badge-amber', dot: '#D97706', label: 'Trial' },
     new:       { cls: 'badge-amber', dot: '#D97706', label: 'New' },
-    contacted: { cls: 'badge-blue',  dot: '#2563EB', label: 'Contacted' },
+    contacted: { cls: 'badge-blue',  dot: '#0D1B2A', label: 'Contacted' },
     closed:    { cls: 'badge-gray',  dot: '#6B7280', label: 'Closed' },
     healthy:   { cls: 'badge-green', dot: '#16A34A', label: 'Healthy' },
     degraded:  { cls: 'badge-amber', dot: '#D97706', label: 'Degraded' },

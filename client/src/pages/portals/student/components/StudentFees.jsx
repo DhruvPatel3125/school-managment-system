@@ -60,14 +60,14 @@ const StudentFees = ({ studentFees, fetchStudentFees, fetchStudentDashboard }) =
       {/* Flat metrics grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm text-left">
-          <span className="text-[10px] text-slate-550 font-semibold block uppercase tracking-wider">Unpaid Dues</span>
+          <span className="text-[10px] text-slate-500 font-semibold block uppercase tracking-wider">Unpaid Dues</span>
           <strong className="text-2xl font-bold text-slate-900 mt-1 block">₹{totalUnpaidAmount.toLocaleString()}</strong>
           <span className="text-[11px] text-rose-600 font-semibold flex items-center gap-1.5 mt-2.5">
             <AlertTriangle className="w-3 h-3" /> {pendingFees.length} outstanding invoices
           </span>
         </div>
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm text-left">
-          <span className="text-[10px] text-slate-550 font-semibold block uppercase tracking-wider">Cleared Dues</span>
+          <span className="text-[10px] text-slate-500 font-semibold block uppercase tracking-wider">Cleared Dues</span>
           <strong className="text-2xl font-bold text-emerald-600 mt-1 block">
             ₹{studentFees.filter(f => f.status === 'paid').reduce((acc, curr) => acc + curr.amount, 0).toLocaleString()}
           </strong>
@@ -76,9 +76,9 @@ const StudentFees = ({ studentFees, fetchStudentFees, fetchStudentDashboard }) =
           </span>
         </div>
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm text-left">
-          <span className="text-[10px] text-slate-550 font-semibold block uppercase tracking-wider">Total Bills Issued</span>
+          <span className="text-[10px] text-slate-500 font-semibold block uppercase tracking-wider">Total Bills Issued</span>
           <strong className="text-2xl font-bold text-slate-700 mt-1 block">{studentFees.length} Invoices</strong>
-          <span className="text-[11px] text-slate-450 font-semibold flex items-center gap-1.5 mt-2.5">
+          <span className="text-[11px] text-slate-400 font-semibold flex items-center gap-1.5 mt-2.5">
             <FileText className="w-3.5 h-3.5 text-slate-400" /> Complete academic cycle
           </span>
         </div>
@@ -164,7 +164,7 @@ const StudentFees = ({ studentFees, fetchStudentFees, fetchStudentDashboard }) =
 
                 <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 flex justify-between items-center">
                   <div>
-                    <span className="text-[9px] font-bold text-slate-450 uppercase tracking-wider block">{checkoutFeeModal.title}</span>
+                    <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">{checkoutFeeModal.title}</span>
                     <span className="text-[10px] text-slate-400 block mt-0.5">Due: {new Date(checkoutFeeModal.dueDate).toLocaleDateString()}</span>
                   </div>
                   <strong className="text-xl font-bold text-slate-800">₹{checkoutFeeModal.amount.toLocaleString()}</strong>
@@ -178,7 +178,7 @@ const StudentFees = ({ studentFees, fetchStudentFees, fetchStudentDashboard }) =
                   <div>
                     <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Card Number</label>
                     <div className="relative">
-                      <CreditCard className="w-3.5 h-3.5 text-slate-450 absolute left-3 top-2.5" />
+                      <CreditCard className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
                       <input type="text" value={cardNumber} onChange={(e) => setCardNumber(e.target.value)} className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-250 bg-white text-slate-800 font-mono text-xs focus:outline-none focus:border-slate-500 transition-colors" required />
                     </div>
                   </div>

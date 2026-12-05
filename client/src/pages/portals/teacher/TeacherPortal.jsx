@@ -131,12 +131,12 @@ const TeacherPortal = () => {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Welcome banner */}
-      <div className="relative rounded-2xl overflow-hidden shadow-lg border border-blue-100 shadow-blue-500/20 shadow-xl bg-gradient-to-r from-blue-600 to-violet-700 text-white p-6 sm:p-8">
-        <div className="relative z-10 max-w-2xl">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Welcome back, Educator {user?.name}!
+      <div className="card card-pad">
+        <div className="max-w-2xl">
+          <h2 className="page-title">
+            Welcome back, {user?.name}
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-white/90">
+          <p className="page-sub">
             Submit daily student attendance registers, schedule tests, enter exam scores, and update student logs.
           </p>
         </div>

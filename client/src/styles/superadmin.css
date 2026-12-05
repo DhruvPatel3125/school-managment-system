@@ -4,49 +4,52 @@
  * All CSS variables, layout, components defined here
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* Fonts are loaded once in index.html (Inter). No per-system imports. */
 
-/* ── CSS Variables (Light Theme) ── */
+/* ── CSS Variables (Light Theme) ──
+   Aligned with the EduCore design system: warm neutrals, ink accent. */
 :root {
   --sa-bg:        #FFFFFF;
-  --sa-bg2:       #F7F8FA;
-  --sa-bg3:       #F0F2F5;
+  --sa-bg2:       #F7F6F3;
+  --sa-bg3:       #EFEDEA;
   --sa-border:    #E4E7EC;
   --sa-border2:   #D0D5DD;
   --sa-text:      #101828;
   --sa-text2:     #344054;
   --sa-text3:     #667085;
   --sa-text4:     #98A2B3;
-  --sa-accent:    #2563EB;
-  --sa-accent-h:  #1D4ED8;
-  --sa-accent-bg: #EFF6FF;
-  --sa-green:     #16A34A;
-  --sa-green-bg:  #F0FDF4;
-  --sa-green-b:   #BBF7D0;
-  --sa-amber:     #D97706;
-  --sa-amber-bg:  #FFFBEB;
-  --sa-amber-b:   #FDE68A;
-  --sa-red:       #DC2626;
-  --sa-red-bg:    #FEF2F2;
-  --sa-red-b:     #FECACA;
-  --sa-sidebar-w: 220px;
-  --sa-topbar-h:  52px;
+  --sa-accent:    #0D1B2A;
+  --sa-accent-h:  #152236;
+  --sa-accent-bg: #EFEDEA;
+  --sa-brand:     #C4613A;
+  --sa-green:     #067647;
+  --sa-green-bg:  #ECFDF3;
+  --sa-green-b:   #A6F4C5;
+  --sa-amber:     #B54708;
+  --sa-amber-bg:  #FFFAEB;
+  --sa-amber-b:   #FEDF89;
+  --sa-red:       #B42318;
+  --sa-red-bg:    #FEF3F2;
+  --sa-red-b:     #FECDCA;
+  --sa-sidebar-w: 232px;
+  --sa-topbar-h:  56px;
 }
 
 /* ── Dark Theme ── */
 [data-theme="dark"] {
-  --sa-bg:        #0D1117;
-  --sa-bg2:       #161B22;
-  --sa-bg3:       #21262D;
-  --sa-border:    #30363D;
-  --sa-border2:   #484F58;
-  --sa-text:      #E6EDF3;
-  --sa-text2:     #C9D1D9;
-  --sa-text3:     #8B949E;
-  --sa-text4:     #6E7681;
-  --sa-accent:    #3B82F6;
-  --sa-accent-h:  #2563EB;
-  --sa-accent-bg: #1D2D44;
+  --sa-bg:        #0B1220;
+  --sa-bg2:       #0D1B2A;
+  --sa-bg3:       #152236;
+  --sa-border:    #22314A;
+  --sa-border2:   #31435F;
+  --sa-text:      #EDF1F5;
+  --sa-text2:     #C3CEDA;
+  --sa-text3:     #8B99AC;
+  --sa-text4:     #64748B;
+  --sa-accent:    #E8957A;
+  --sa-accent-h:  #F0A98D;
+  --sa-accent-bg: #2A1D16;
+  --sa-brand:     #E8957A;
   --sa-green-bg:  #0D2818;
   --sa-green-b:   #1A4731;
   --sa-amber-bg:  #2D1B00;
@@ -159,8 +162,8 @@
 .stat-card {
   background: var(--sa-bg);
   border: 1px solid var(--sa-border);
-  border-radius: 8px;
-  padding: 16px;
+  border-radius: 12px;
+  padding: 18px;
 }
 
 .stat-label {
@@ -173,11 +176,13 @@
 }
 
 .stat-value {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--sa-text);
   font-family: 'Inter', sans-serif;
-  line-height: 1;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-trend {
@@ -231,7 +236,7 @@
 
 /* ─────────────── MONOSPACE ─────────────── */
 .mono {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
   font-size: 11.5px;
 }
 
@@ -258,7 +263,7 @@
 .badge-amber  { background: var(--sa-amber-bg);  color: var(--sa-amber);  border: 1px solid var(--sa-amber-b); }
 .badge-red    { background: var(--sa-red-bg);    color: var(--sa-red);    border: 1px solid var(--sa-red-b); }
 .badge-gray   { background: var(--sa-bg3);       color: var(--sa-text3);  border: 1px solid var(--sa-border); }
-.badge-blue   { background: var(--sa-accent-bg); color: var(--sa-accent); border: 1px solid #BFDBFE; }
+.badge-blue   { background: var(--sa-accent-bg); color: var(--sa-accent); border: 1px solid var(--sa-border2); }
 
 /* ─────────────── BUTTONS ─────────────── */
 .btn {
@@ -266,7 +271,7 @@
   align-items: center;
   gap: 6px;
   padding: 7px 14px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 500;
   border: 1px solid var(--sa-border2);
@@ -324,7 +329,7 @@
 .admin-input {
   background: var(--sa-bg);
   border: 1px solid var(--sa-border2);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 7px 12px;
   font-size: 13px;
   color: var(--sa-text);
@@ -336,7 +341,7 @@
 
 .admin-input:focus {
   border-color: var(--sa-accent);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px rgba(13, 27, 42, 0.12);
 }
 
 .admin-input::placeholder {
@@ -346,7 +351,7 @@
 .admin-select {
   background: var(--sa-bg);
   border: 1px solid var(--sa-border2);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 7px 30px 7px 12px;
   font-size: 13px;
   color: var(--sa-text);
@@ -394,7 +399,7 @@
 .card {
   background: var(--sa-bg);
   border: 1px solid var(--sa-border);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -462,7 +467,8 @@
 .modal-box {
   background: var(--sa-bg);
   border: 1px solid var(--sa-border);
-  border-radius: 10px;
+  border-radius: 14px;
+  box-shadow: 0 16px 48px -12px rgba(13, 27, 42, 0.25);
   width: 100%;
   max-width: 520px;
   max-height: 90vh;
@@ -661,7 +667,7 @@ mark {
 }
 
 .health-val {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
   font-size: 11.5px;
   font-weight: 500;
   color: var(--sa-text);

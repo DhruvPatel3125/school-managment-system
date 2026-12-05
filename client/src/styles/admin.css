@@ -1,73 +1,25 @@
-/* ── Admin Portal — Landing Page Design System Theme ── */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
-
-:root {
-  --admin-font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --navy: #0D1B2A;
-  --navy-800: #152236;
-  --terra: #C4613A;
-  --terra-light: #E8957A;
-  --cream: #F8F5F1;
-  --cream-dark: #EDE8E1;
-  --stone: #8B8278;
-  --ink: #2C2C2C;
-
-  --admin-bg: #F8F5F1;
-  --admin-card-bg: #FFFFFF;
-  --admin-border: rgba(13, 27, 42, 0.1);
-  --admin-border-hover: rgba(196, 97, 58, 0.4);
-  --admin-text-main: #0D1B2A;
-  --admin-text-muted: #5C5650;
-  --admin-text-sub: #8B8278;
-  --admin-shadow-sm: 0 1px 3px rgba(13, 27, 42, 0.04), 0 1px 2px rgba(13, 27, 42, 0.02);
-  --admin-shadow-md: 0 4px 12px rgba(13, 27, 42, 0.06);
-  --admin-shadow-lg: 0 12px 30px -5px rgba(13, 27, 42, 0.15);
-}
+/* ── Admin Portal — component classes ──────────────────────────────
+   Part of the EduCore design system (see src/index.css).
+   Accent = the school's own brand colour via var(--color-primary).
+   Flat surfaces, 1px borders, one soft shadow tier. No gradients. */
 
 .admin-portal-root {
-  font-family: var(--admin-font);
-  color: var(--admin-text-main);
+  color: #1c252e;
   min-height: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Glassmorphism & Hero Card aligned with Landing Page (Navy + Terracotta) */
+/* Page header panel (flat ink, no gradient/glow) */
 .admin-hero-card {
   position: relative;
-  overflow: hidden;
-  border-radius: 1.25rem;
-  background: linear-gradient(135deg, #0D1B2A 0%, #152236 55%, #C4613A 100%);
-  color: #FFFFFF;
-  box-shadow: 0 14px 30px -8px rgba(13, 27, 42, 0.35);
+  border-radius: 1rem;
+  background: var(--color-ink);
+  color: #fff;
   padding: 1.75rem 2rem;
   margin-bottom: 1.75rem;
 }
 
-.admin-hero-card::before {
-  content: '';
-  position: absolute;
-  top: -40%;
-  right: -10%;
-  width: 320px;
-  height: 320px;
-  background: radial-gradient(circle, rgba(196, 97, 58, 0.35) 0%, rgba(196, 97, 58, 0) 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.admin-hero-card::after {
-  content: '';
-  position: absolute;
-  bottom: -30%;
-  left: 20%;
-  width: 250px;
-  height: 250px;
-  background: radial-gradient(circle, rgba(232, 149, 122, 0.25) 0%, rgba(232, 149, 122, 0) 70%);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-/* KPI Cards Grid */
+/* KPI cards */
 .admin-kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -76,91 +28,67 @@
 }
 
 @media (max-width: 1024px) {
-  .admin-kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .admin-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
-  .admin-kpi-grid {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-  }
+  .admin-kpi-grid { grid-template-columns: repeat(1, minmax(0, 1fr)); }
 }
 
 .admin-kpi-card {
-  position: relative;
-  background: #FFFFFF;
-  border: 1px solid var(--admin-border);
-  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 0.875rem;
   padding: 1.25rem 1.5rem;
-  box-shadow: var(--admin-shadow-sm);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s ease;
 }
 
 .admin-kpi-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--admin-shadow-lg);
-  border-color: var(--admin-border-hover);
+  border-color: #d0d5dd;
 }
 
-.admin-kpi-card .sparkline-bar {
-  transition: height 0.3s ease;
-}
-
-/* Quick Action Tiles */
+/* Quick-action tiles */
 .admin-action-card {
-  background: #FFFFFF;
-  border: 1px solid var(--admin-border);
-  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 0.875rem;
   padding: 1.25rem;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: var(--admin-shadow-sm);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .admin-action-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--admin-shadow-md);
-  border-color: rgba(196, 97, 58, 0.35);
+  border-color: color-mix(in srgb, var(--color-primary) 35%, #fff);
+  background: #fcfcfd;
 }
 
-/* Section Cards */
+/* Section cards */
 .admin-card {
-  background: #FFFFFF;
-  border: 1px solid var(--admin-border);
-  border-radius: 1.25rem;
-  box-shadow: var(--admin-shadow-sm);
+  background: #fff;
+  border: 1px solid #e4e7ec;
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-card);
   overflow: hidden;
-  transition: box-shadow 0.2s ease;
 }
 
-.admin-card:hover {
-  box-shadow: var(--admin-shadow-md);
-}
-
-/* Activity item hover effect */
+/* Activity rows */
 .admin-activity-item {
   transition: background-color 0.15s ease;
 }
 
 .admin-activity-item:hover {
-  background-color: #F8F5F1;
+  background-color: #f9fafb;
 }
 
-/* Pulse indicator animation */
+/* Live pulse dot */
 @keyframes pulseDot {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.4);
-    opacity: 0.5;
-  }
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.5; }
 }
 
 .animate-pulse-dot {

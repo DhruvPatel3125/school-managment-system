@@ -103,19 +103,18 @@ const StudentPortal = () => {
   return (
     <div className="space-y-8 pb-12 antialiased">
       {studentActiveTab === 'overview' && (
-        <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#FAF9F6] p-6 sm:p-8 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <div className="text-left relative z-10 space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-slate-200/60 text-slate-700 text-[9px] font-bold tracking-wider uppercase border border-slate-300">
-              <Sparkles className="w-3 h-3 text-slate-500" /> Academic Session 2026-27
+        <div className="card card-pad flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <div className="space-y-2">
+            <span className="badge badge-primary">
+              <Sparkles className="w-3 h-3" /> Academic session 2026–27
             </span>
-            <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
+            <h2 className="page-title">
               Welcome back, {user?.name?.split(' ')[0]}
             </h2>
-            <p className="text-xs text-slate-500 font-medium max-w-md">
-              Below is the comprehensive ledger of your academic progress, classes, and administrative tasks.
+            <p className="page-sub max-w-md">
+              Your academic progress, classes, and tasks — all in one place.
             </p>
           </div>
-          <div className="absolute right-0 top-0 w-48 h-48 bg-slate-150 rounded-full blur-[50px] pointer-events-none opacity-30"></div>
         </div>
       )}
 

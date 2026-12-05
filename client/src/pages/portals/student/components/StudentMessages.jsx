@@ -75,7 +75,7 @@ const StudentMessages = () => {
                   <h5 className="text-[11px] font-bold text-slate-800 truncate leading-none">
                     {tc.name.split(' ')[0]} {tc.name.split(' ')[1]}
                   </h5>
-                  <span className={`text-[8px] font-semibold block ${tc.status === 'Online' ? 'text-emerald-600' : 'text-slate-400'}`}>
+                  <span className={`text-[10px] font-semibold block ${tc.status === 'Online' ? 'text-emerald-600' : 'text-slate-400'}`}>
                     {tc.status}
                   </span>
                 </div>
@@ -106,7 +106,7 @@ const StudentMessages = () => {
                   /* Received: Neutral White Bubble */
                   <div className="max-w-xs p-3 rounded-lg text-xs space-y-1 font-medium bg-white border border-slate-200 text-slate-800 rounded-tl-none shadow-sm">
                     <p className="leading-relaxed">{msg.text}</p>
-                    <span className="text-[8px] text-slate-400 block text-right font-semibold mt-1 font-mono">{msg.time}</span>
+                    <span className="text-[10px] text-slate-400 block text-right font-semibold mt-1 font-mono">{msg.time}</span>
                   </div>
                 ) : (
                   /* Sent: Soft Accent Tint Bubble with Dark text */
@@ -119,7 +119,7 @@ const StudentMessages = () => {
                     }}
                   >
                     <p className="leading-relaxed">{msg.text}</p>
-                    <span className="text-[8px] opacity-60 block text-right font-semibold mt-1 font-mono">{msg.time}</span>
+                    <span className="text-[10px] opacity-60 block text-right font-semibold mt-1 font-mono">{msg.time}</span>
                   </div>
                 )}
               </div>

@@ -111,13 +111,13 @@ const NotificationBell = () => {
       case 'ANNOUNCEMENT':
         return <Megaphone className="w-4 h-4 text-sky-500" />;
       case 'ASSIGNMENT':
-        return <BookOpen className="w-4 h-4 text-violet-500" />;
+        return <BookOpen className="w-4 h-4 text-primary" />;
       case 'ATTENDANCE':
         return <Calendar className="w-4 h-4 text-emerald-500" />;
       case 'FEE':
         return <CreditCard className="w-4 h-4 text-amber-500" />;
       case 'SYSTEM':
-        return <Shield className="w-4 h-4 text-blue-500" />;
+        return <Shield className="w-4 h-4 text-slate-500" />;
       default:
         return <AlertCircle className="w-4 h-4 text-slate-500" />;
     }
@@ -157,7 +157,7 @@ const NotificationBell = () => {
 
       {/* Notification Dropdown Drawer */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white border border-slate-200 shadow-2xl z-50 overflow-hidden animate-fade-in text-left">
+        <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white border border-slate-200 shadow-modal z-50 overflow-hidden animate-fade-in text-left">
           {/* Top Header */}
           <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
             <div className="flex items-center gap-2">

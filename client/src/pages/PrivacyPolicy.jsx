@@ -53,7 +53,7 @@ const PrivacyPolicy = () => {
         <div className="bg-white rounded-xl border border-slate-200 p-6 md:p-10 space-y-10 shadow-sm text-left">
 
           <section className="space-y-3">
-            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-150 pb-2">
+            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-200 pb-2">
               <Database className="w-4 h-4 text-slate-555" />
               <span>1. Information We Collect</span>
             </h2>
@@ -77,7 +77,7 @@ const PrivacyPolicy = () => {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-150 pb-2">
+            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-200 pb-2">
               <Eye className="w-4 h-4 text-slate-555" />
               <span>2. How We Process Data</span>
             </h2>
@@ -96,7 +96,7 @@ const PrivacyPolicy = () => {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-150 pb-2">
+            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-200 pb-2">
               <Lock className="w-4 h-4 text-slate-555" />
               <span>3. Data Security & Storage</span>
             </h2>
@@ -111,7 +111,7 @@ const PrivacyPolicy = () => {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-150 pb-2">
+            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-200 pb-2">
               <ShieldCheck className="w-4 h-4 text-slate-555" />
               <span>4. Your Rights</span>
             </h2>

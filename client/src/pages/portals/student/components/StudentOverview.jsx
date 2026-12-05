@@ -138,7 +138,7 @@ const StudentOverview = ({ studentDashData, studentAttendance, studentAssignment
         <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md hover:border-slate-350 transition-all duration-200 text-left">
           <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider block">Upcoming Exams</span>
           <strong className="text-2xl font-bold text-slate-900 block mt-1 tracking-tight">{examCount}</strong>
-          <span className="text-[11px] text-blue-600 font-semibold flex items-center gap-1.5 mt-2.5">
+          <span className="text-[11px] text-primary font-semibold flex items-center gap-1.5 mt-2.5">
             <Award className="w-3 h-3" /> In Next 30 Days
           </span>
         </div>
@@ -174,7 +174,7 @@ const StudentOverview = ({ studentDashData, studentAttendance, studentAssignment
                         <span className="text-[6px] text-white/60 font-semibold tracking-widest block mt-0.5">ACADEMIC PROFILE PASS</span>
                       </div>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[7px] font-bold uppercase tracking-wider">ACTIVE</span>
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[9px] font-bold uppercase tracking-wider">ACTIVE</span>
                   </div>
                   
                   <div className="flex items-center gap-4">
@@ -184,11 +184,11 @@ const StudentOverview = ({ studentDashData, studentAttendance, studentAssignment
                     <div className="text-left space-y-1 min-w-0 flex-1">
                       <h6 className="text-sm font-bold text-white truncate leading-none mb-0.5">{user?.name}</h6>
                       <p className="text-[9px] text-white/80 font-medium">{classSection}</p>
-                      <p className="text-[8px] text-white/50 font-mono tracking-wider">{profile?.admissionNo || 'ADM-2026-2153'}</p>
+                      <p className="text-[10px] text-white/50 font-mono tracking-wider">{profile?.admissionNo || 'ADM-2026-2153'}</p>
                     </div>
                   </div>
                   
-                  <div className="flex justify-between items-center text-[7px] text-white/40 font-bold border-t border-white/5 pt-2">
+                  <div className="flex justify-between items-center text-[9px] text-white/40 font-bold border-t border-white/5 pt-2">
                     <span>EXPIRES: MAY 2027</span>
                     <span className="font-mono text-[9px] tracking-widest">||||| | ||| || ||| |</span>
                   </div>
@@ -199,13 +199,13 @@ const StudentOverview = ({ studentDashData, studentAttendance, studentAssignment
                   <div className="text-left space-y-2.5">
                     <h5 className="text-[9px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-200 pb-1">Emergency Contacts & Info</h5>
                     <div className="grid grid-cols-2 gap-2 text-[9px]">
-                      <div><span className="text-slate-450 block">Parent / Guardian:</span><strong className="text-slate-700 font-semibold block truncate">{profile?.parentName || 'N/A'}</strong></div>
-                      <div><span className="text-slate-450 block">Emergency Call:</span><strong className="text-slate-700 font-mono font-semibold block">{profile?.parentPhone || 'N/A'}</strong></div>
-                      <div><span className="text-slate-450 block">Official Email:</span><strong className="text-slate-700 truncate block">{profile?.email || user?.email}</strong></div>
-                      <div><span className="text-slate-450 block">Blood Group:</span><strong className="text-slate-700 font-semibold block">O+ Positive</strong></div>
+                      <div><span className="text-slate-400 block">Parent / Guardian:</span><strong className="text-slate-700 font-semibold block truncate">{profile?.parentName || 'N/A'}</strong></div>
+                      <div><span className="text-slate-400 block">Emergency Call:</span><strong className="text-slate-700 font-mono font-semibold block">{profile?.parentPhone || 'N/A'}</strong></div>
+                      <div><span className="text-slate-400 block">Official Email:</span><strong className="text-slate-700 truncate block">{profile?.email || user?.email}</strong></div>
+                      <div><span className="text-slate-400 block">Blood Group:</span><strong className="text-slate-700 font-semibold block">O+ Positive</strong></div>
                     </div>
                   </div>
-                  <div className="text-center text-[7px] text-slate-400 font-bold border-t border-slate-150 pt-2 flex justify-between items-center">
+                  <div className="text-center text-[9px] text-slate-400 font-bold border-t border-slate-150 pt-2 flex justify-between items-center">
                     <span>EDUCORE SECURITY</span>
                     <span className="font-bold uppercase tracking-wider" style={{ color: primaryBrandColor }}>SCAN PASS</span>
                   </div>
@@ -253,17 +253,17 @@ const StudentOverview = ({ studentDashData, studentAttendance, studentAssignment
             </div>
             <div className="space-y-3">
               {upcomingDeadlines.length === 0 ? (
-                <div className="text-center py-6 text-xs text-slate-400 bg-slate-50 p-3 rounded-xl border border-slate-200">🎉 No homework assignments pending.</div>
+                <div className="text-center py-6 text-xs text-slate-400 bg-slate-50 p-3 rounded-xl border border-slate-200">No homework assignments pending.</div>
               ) : (
                 upcomingDeadlines.map((dead) => (
                   <div key={dead._id} className="flex gap-3.5 items-center bg-slate-50 p-3 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors">
                     <div className="w-10 h-10 bg-white border border-slate-200 text-slate-850 rounded-lg flex flex-col items-center justify-center font-bold uppercase text-center shadow-sm shrink-0">
-                      <span className="text-[8px] text-rose-600 leading-none">{new Date(dead.dueDate).toLocaleDateString('en-US', { month: 'short' }).toUpperCase()}</span>
+                      <span className="text-[10px] text-rose-600 leading-none">{new Date(dead.dueDate).toLocaleDateString('en-US', { month: 'short' }).toUpperCase()}</span>
                       <span className="text-sm font-bold leading-none block mt-0.5">{new Date(dead.dueDate).getDate()}</span>
                     </div>
                     <div className="text-left min-w-0 flex-1">
                       <h5 className="font-bold text-xs text-slate-800 truncate">{dead.title}</h5>
-                      <p className="text-[10px] text-slate-450 truncate mt-0.5">{dead.subject}</p>
+                      <p className="text-[10px] text-slate-400 truncate mt-0.5">{dead.subject}</p>
                     </div>
                   </div>
                 ))
@@ -280,11 +280,11 @@ const StudentOverview = ({ studentDashData, studentAttendance, studentAssignment
               {announcementsList.slice(0, 3).map((ann) => (
                 <div key={ann.id} className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5">
                   <div className="flex justify-between items-start gap-3">
-                    <h5 className="font-bold text-xs text-slate-800 truncate">{ann.title}</h5>
-                    <span className="px-1.5 py-0.5 rounded text-[7px] font-bold bg-slate-200 text-slate-600 border border-slate-300 uppercase shrink-0 tracking-wider">{ann.tag}</span>
+                    <h5 className="font-semibold text-[13px] text-slate-800 truncate">{ann.title}</h5>
+                    <span className="badge badge-slate uppercase shrink-0">{ann.tag}</span>
                   </div>
-                  <p className="text-[10px] text-slate-550 leading-relaxed truncate">{ann.description}</p>
-                  <span className="text-[8px] text-slate-450 block font-semibold">{ann.time}</span>
+                  <p className="text-xs text-slate-500 leading-relaxed truncate">{ann.description}</p>
+                  <span className="text-[11px] text-slate-400 block font-medium">{ann.time}</span>
                 </div>
               ))}
             </div>

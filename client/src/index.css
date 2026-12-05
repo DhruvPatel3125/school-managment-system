@@ -1,52 +1,277 @@
 @import "tailwindcss";
 
+/* ════════════════════════════════════════════════════════════════════
+   EduCore Design System
+   ────────────────────────────────────────────────────────────────────
+   One foundation for the whole product:
+
+   • Type        Inter for all UI; Instrument Serif for marketing
+                 display headlines only.
+   • Neutrals    Warm stone-tinted greys. Surfaces are white or a
+                 warm paper tint — never blue-grey gradients.
+   • Platform    Ink navy (#0D1B2A) + terracotta brand accent.
+                 Used on public pages and the Super Admin console.
+   • Tenants     Each school's brand colour arrives at runtime via
+                 TenantThemeContext, which sets --color-primary /
+                 --color-secondary on <html>. Every primary action,
+                 active state and link inside a school portal uses
+                 var(--color-primary) — never a hardcoded colour.
+   • Shape       10–14px radii, 1px borders, one soft shadow tier.
+   ════════════════════════════════════════════════════════════════════ */
+
 @theme {
-  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
-  --color-primary: var(--tenant-primary);
-  --color-secondary: var(--tenant-secondary);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  /* Tenant brand — overridden at runtime by TenantThemeContext.
+     The values here are the platform defaults (no tenant resolved). */
+  --color-primary: #0d1b2a;
+  --color-secondary: #c4613a;
+  --color-accent: #c4613a;
+
+  /* Platform brand */
+  --color-ink: #0d1b2a;
+  --color-ink-2: #152236;
+  --color-ink-3: #1e3a5f;
+  --color-ink-deep: #060e16;
+  --color-brand: #c4613a;
+  --color-brand-hover: #a94e2d;
+  --color-brand-light: #e8957a;
+  --color-brand-soft: #faf0ea;
+
+  /* Warm neutrals / surfaces */
+  --color-paper: #f8f5f1;
+  --color-paper-2: #ede8e1;
+  --color-app: #f7f6f3;
+  --color-stone-warm: #8b8278;
+  --color-stone-deep: #5c5650;
+
+  /* Elevation — one soft tier for cards, one for popovers/modals */
+  --shadow-card: 0 1px 2px rgba(13, 27, 42, 0.04);
+  --shadow-pop: 0 4px 16px -2px rgba(13, 27, 42, 0.08), 0 12px 32px -8px rgba(13, 27, 42, 0.12);
+  --shadow-modal: 0 16px 48px -12px rgba(13, 27, 42, 0.25);
+
+  --animate-fade-in: fade-in 0.25s ease both;
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
 }
 
-:root {
-  /* Default placeholder theme colors before DB resolution */
-  --tenant-primary: #1e3a8a;
-  /* default blue */
-  --tenant-secondary: #d97706;
-  /* default amber */
-
-  --bg-app-dark: #0f172a;
-  --bg-card-dark: #1e293b;
-  --border-dark: #334155;
-
-  --bg-app-light: #f8fafc;
-  --bg-card-light: #ffffff;
-  --border-light: #e2e8f0;
+/* ── Base ─────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
 }
 
-/* Light / Dark baseline reset */
 body {
   margin: 0;
-  padding: 0;
   font-family: var(--font-sans);
-  background-color: var(--bg-app-light);
-  color: #1e293b;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: var(--color-app);
+  color: #1c252e;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11", "ss01";
 }
 
-/* Removed dark mode media query to enforce light theme globally */
-
-/* Custom Glassmorphism styles */
-.glass-card {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+::selection {
+  background: rgba(196, 97, 58, 0.22);
 }
 
-/* Micro-animations */
-.hover-scale {
-  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+/* Consistent, visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-.hover-scale:hover {
-  transform: scale(1.02);
+/* Slim, quiet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(13, 27, 42, 0.22) transparent;
+}
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-thumb { background: rgba(13, 27, 42, 0.18); border-radius: 999px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Numbers in stats/tables align like a ledger */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ════════════════════════════════════════════════════════════════════
+   Component layer — shared primitives used across every portal.
+   ════════════════════════════════════════════════════════════════════ */
+@layer components {
+
+  /* ── Buttons ─────────────────────────────────────────────────── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    height: 2.375rem; padding: 0 1rem;
+    border-radius: 0.625rem; border: 1px solid transparent;
+    font-size: 0.8125rem; font-weight: 600; line-height: 1;
+    cursor: pointer; white-space: nowrap; user-select: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+
+  .btn-primary {
+    background: var(--color-primary); color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 1px 2px rgba(13,27,42,0.12);
+  }
+  .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--color-primary) 88%, #000); }
+
+  .btn-ink { background: var(--color-ink); color: #fff; }
+  .btn-ink:hover:not(:disabled) { background: var(--color-ink-2); }
+
+  .btn-brand { background: var(--color-brand); color: #fff; }
+  .btn-brand:hover:not(:disabled) { background: var(--color-brand-hover); }
+
+  .btn-secondary {
+    background: #fff; color: #26313d; border-color: #dde1e6;
+    box-shadow: 0 1px 2px rgba(13,27,42,0.04);
+  }
+  .btn-secondary:hover:not(:disabled) { background: #f7f8f9; border-color: #cdd3da; color: #101828; }
+
+  .btn-ghost { background: transparent; color: #475467; }
+  .btn-ghost:hover:not(:disabled) { background: rgba(13,27,42,0.05); color: #101828; }
+
+  .btn-danger-soft { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+  .btn-danger-soft:hover:not(:disabled) { background: #fee2e2; }
+
+  .btn-sm { height: 2rem; padding: 0 0.75rem; font-size: 0.75rem; border-radius: 0.5rem; }
+  .btn-lg { height: 2.75rem; padding: 0 1.375rem; font-size: 0.875rem; border-radius: 0.75rem; }
+  .btn-icon { width: 2.375rem; padding: 0; }
+  .btn-icon.btn-sm { width: 2rem; }
+
+  /* ── Form controls ───────────────────────────────────────────── */
+  .label {
+    display: block; font-size: 0.6875rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: #7a8494; margin-bottom: 0.375rem;
+  }
+  .input, .select, .textarea {
+    width: 100%; height: 2.5rem; padding: 0 0.75rem;
+    border-radius: 0.625rem; border: 1px solid #d5dae0;
+    background: #fff; color: #101828;
+    font-size: 0.875rem; font-family: inherit;
+    outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .textarea { height: auto; padding: 0.625rem 0.75rem; line-height: 1.5; resize: vertical; }
+  .input::placeholder, .textarea::placeholder { color: #98a2b3; }
+  .input:hover, .select:hover, .textarea:hover { border-color: #b8c0ca; }
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 14%, transparent);
+  }
+  .input:disabled, .select:disabled, .textarea:disabled { opacity: 0.6; cursor: not-allowed; }
+  .select {
+    appearance: none; cursor: pointer; padding-right: 2rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.625rem center;
+  }
+  .input-error { border-color: #f04438; }
+  .input-error:focus { border-color: #f04438; box-shadow: 0 0 0 3px rgba(240,68,56,0.14); }
+  .field-hint { font-size: 0.75rem; color: #98a2b3; margin-top: 0.375rem; }
+  .field-error { font-size: 0.75rem; color: #b91c1c; margin-top: 0.375rem; }
+
+  /* Input with a leading icon (wrap input in .input-wrap.relative) */
+  .input-icon { padding-left: 2.5rem; }
+
+  /* ── Cards & surfaces ────────────────────────────────────────── */
+  .card {
+    background: #fff; border: 1px solid #e4e7ec; border-radius: 0.875rem;
+    box-shadow: var(--shadow-card);
+  }
+  .card-pad { padding: 1.25rem 1.5rem; }
+  .card-header {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+    padding: 1rem 1.5rem; border-bottom: 1px solid #eef0f2;
+  }
+  .card-title { font-size: 0.875rem; font-weight: 600; color: #101828; letter-spacing: -0.01em; }
+  .card-sub { font-size: 0.75rem; color: #7a8494; margin-top: 0.125rem; }
+
+  /* ── Page typography ─────────────────────────────────────────── */
+  .eyebrow {
+    font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--color-primary);
+  }
+  .page-title { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; color: #101828; line-height: 1.2; }
+  .page-sub { font-size: 0.8125rem; color: #667085; margin-top: 0.25rem; line-height: 1.5; }
+  .section-title { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; color: #101828; }
+
+  /* ── Stat cards ──────────────────────────────────────────────── */
+  .stat-label { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #7a8494; }
+  .stat-value { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.02em; color: #101828; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .stat-sub { font-size: 0.75rem; color: #98a2b3; margin-top: 0.125rem; }
+
+  /* ── Badges ──────────────────────────────────────────────────── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.3125rem;
+    padding: 0.125rem 0.5rem; border-radius: 999px;
+    font-size: 0.6875rem; font-weight: 600; line-height: 1.45;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .badge-slate   { background: #f2f4f7; color: #475467; border-color: #e4e7ec; }
+  .badge-green   { background: #ecfdf3; color: #067647; border-color: #a6f4c5; }
+  .badge-amber   { background: #fffaeb; color: #b54708; border-color: #fedf89; }
+  .badge-red     { background: #fef3f2; color: #b42318; border-color: #fecdca; }
+  .badge-blue    { background: #eff8ff; color: #175cd3; border-color: #b2ddff; }
+  .badge-primary { background: color-mix(in srgb, var(--color-primary) 8%, #fff); color: var(--color-primary); border-color: color-mix(in srgb, var(--color-primary) 18%, #fff); }
+  .badge-brand   { background: var(--color-brand-soft); color: var(--color-brand-hover); border-color: #f3d5c6; }
+  .badge-dot { width: 0.375rem; height: 0.375rem; border-radius: 999px; background: currentColor; flex-shrink: 0; }
+
+  /* ── Data tables ─────────────────────────────────────────────── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+  .data-table thead th {
+    text-align: left; font-size: 0.6875rem; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase; color: #7a8494;
+    background: #f9fafb; padding: 0.625rem 1rem;
+    border-bottom: 1px solid #e4e7ec; white-space: nowrap;
+  }
+  .data-table tbody td { padding: 0.75rem 1rem; border-bottom: 1px solid #eef0f2; vertical-align: middle; color: #26313d; }
+  .data-table tbody tr { transition: background-color 0.12s ease; }
+  .data-table tbody tr:hover { background: #f9fafb; }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+
+  /* ── Portal underline tabs ───────────────────────────────────── */
+  .tab-link {
+    padding: 0.75rem 0.125rem; margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    font-size: 0.8125rem; font-weight: 600; color: #667085;
+    transition: color 0.15s ease, border-color 0.15s ease; white-space: nowrap;
+  }
+  .tab-link:hover { color: #101828; border-bottom-color: #d0d5dd; }
+  .tab-link.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+
+  /* ── Alerts ──────────────────────────────────────────────────── */
+  .alert { display: flex; align-items: flex-start; gap: 0.625rem; padding: 0.75rem 1rem; border-radius: 0.75rem; font-size: 0.8125rem; font-weight: 500; border: 1px solid; }
+  .alert-error   { background: #fef3f2; border-color: #fecdca; color: #b42318; }
+  .alert-success { background: #ecfdf3; border-color: #a6f4c5; color: #067647; }
+  .alert-info    { background: #eff8ff; border-color: #b2ddff; color: #175cd3; }
+
+  /* ── Empty states ────────────────────────────────────────────── */
+  .empty-state { text-align: center; padding: 3rem 1.5rem; color: #7a8494; }
+  .empty-state-title { font-size: 0.875rem; font-weight: 600; color: #344054; margin-bottom: 0.25rem; }
+
+  /* ── Loading skeleton ────────────────────────────────────────── */
+  .skeleton { background: #eceef1; border-radius: 0.5rem; animation: skeleton-pulse 1.4s ease-in-out infinite; }
+  @keyframes skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+  /* ── Avatar with initials ────────────────────────────────────── */
+  .avatar-initials {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    border-radius: 0.625rem; color: #fff; font-weight: 700; text-transform: uppercase;
+    background: var(--color-primary);
+  }
+
+  /* ── Landing page scroll reveal ──────────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  .marquee-track { display: flex; width: max-content; animation: var(--animate-marquee); }
+  .marquee-track:hover { animation-play-state: paused; }
 }
